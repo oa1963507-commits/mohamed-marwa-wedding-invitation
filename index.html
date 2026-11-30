@@ -32,7 +32,6 @@ a{color:inherit}
 .letter-monogram{margin:0;color:var(--olive-800);font:italic 54px/.95 var(--serif);direction:ltr}
 .letter-rule{width:45px;height:1px;margin:13px auto;background:var(--gold)}
 .letter-title{margin:0;color:#5c6642;font:italic 16px var(--serif);letter-spacing:.16em;text-transform:uppercase}
-.letter-date{margin:8px 0 0;color:#766d53;font:italic 15px var(--serif);letter-spacing:.13em}
 .flap{position:absolute;z-index:3;inset:0 0 auto;height:59%;background:linear-gradient(150deg,#81915d,#53683b 68%,#435532);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transform:rotateX(0deg);backface-visibility:hidden;transition:transform 1.55s cubic-bezier(.22,.68,.16,1)}
 .front{position:absolute;z-index:4;inset:0;background:linear-gradient(145deg,transparent 49.7%,#17231538 50%,transparent 50.5%);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);pointer-events:none}
 .monogram{position:absolute;z-index:1;top:38%;left:0;width:100%;color:#f0e7c9;text-align:center;font:italic 48px var(--serif);direction:ltr}
@@ -64,25 +63,16 @@ a{color:inherit}
 .lang button.active{background:var(--olive-800);color:#fff8e7}
 .hero{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:clamp(35px,6vw,82px);min-height:660px;padding:135px clamp(28px,7vw,92px) 80px;border-radius:0 0 38px 38px;background:radial-gradient(ellipse at 0 100%,#dfe7d0 0,transparent 45%),linear-gradient(125deg,#f3f1e4,#e7eddc);overflow:hidden;direction:ltr}
 .hero:before{content:"";position:absolute;width:430px;height:430px;left:-180px;top:-190px;border:1px solid #a6b58a55;border-radius:50%;box-shadow:0 0 0 30px #a6b58a0d,0 0 0 60px #a6b58a0a}
-.hero-copy{position:relative;z-index:1;max-width:470px;direction:rtl;text-align:right}
+.hero-copy{position:relative;z-index:1;max-width:500px;direction:rtl;text-align:center;justify-self:center;margin-inline:auto}
 .eyebrow{margin:0 0 14px;color:var(--olive-700);font:italic 17px var(--serif);letter-spacing:.2em;text-transform:uppercase}
-.hero-title{margin:0;color:var(--olive-950);font:italic clamp(46px,6vw,76px)/.98 var(--serif);direction:ltr;text-align:left}
-.hero-title-ar{margin:13px 0 0;color:var(--olive-900);font-size:clamp(27px,3.2vw,38px);font-weight:bold}
-.hero-description{max-width:440px;margin:18px 0 26px;color:#6e765f;font-size:20px;line-height:1.9}
-.hero-cta{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;background:var(--olive-800);color:#fff8e8;text-decoration:none;box-shadow:0 8px 20px #35472b24;transition:transform .25s,box-shadow .25s}
-.hero-cta:hover{transform:translateY(-3px);box-shadow:0 13px 25px #35472b30}
-.hero-cta span{font:italic 17px var(--serif);direction:ltr}
-.hero-photo{position:relative;justify-self:end;width:min(100%,490px);padding:10px;border:1px solid #b5a16a99;border-radius:28px;background:#fffdf2;box-shadow:0 28px 65px #29371b26;transform:rotate(1.1deg)}
+.hero-title{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:clamp(7px,1vw,15px);margin:0;color:var(--olive-950);font:700 clamp(38px,4.7vw,62px)/1.3 var(--arabic);direction:rtl;text-align:center}
+.hero-title .name{white-space:nowrap}
+.name-ampersand{color:var(--gold);font:italic .72em var(--serif);direction:ltr}
+.hero-title-ar{margin:13px 0 0;color:var(--olive-900);font-size:clamp(27px,3.2vw,36px);font-weight:bold;line-height:1.55}
+.hero-description{max-width:440px;margin:18px auto 0;color:#6e765f;font-size:20px;line-height:2}.hero-photo{position:relative;justify-self:end;width:min(100%,490px);padding:10px;border:1px solid #b5a16a99;border-radius:28px;background:#fffdf2;box-shadow:0 28px 65px #29371b26;transform:rotate(1.1deg)}
 .hero-photo:before{content:"";position:absolute;z-index:1;inset:6px;border:1px solid #c0ad7b99;border-radius:23px;pointer-events:none}
 .hero-photo img{display:block;width:100%;height:clamp(420px,47vw,560px);border-radius:20px;object-fit:cover;object-position:center 48%}
 .photo-caption{position:absolute;z-index:2;right:25px;bottom:24px;padding:8px 15px;border:1px solid #fff9;border-radius:999px;background:#f8f6ebdf;color:var(--olive-950);font:italic 16px var(--serif);direction:ltr;backdrop-filter:blur(12px)}
-.quick-bar{position:relative;z-index:4;display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:center;gap:0;width:min(100% - 80px,1020px);margin:-34px auto 0;padding:16px 20px;border:1px solid #dbe3ce;border-radius:999px;background:linear-gradient(110deg,#b7c79b,#d0dabb);box-shadow:0 16px 34px #30432320}
-.quick-item{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:4px 18px;border-inline-end:1px solid #71865a55;text-align:start}
-.quick-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid #71865a55;border-radius:50%;color:var(--olive-900)}
-.quick-icon svg{width:17px;height:17px}
-.quick-label{display:block;color:#6b7856;font:italic 14px var(--serif);letter-spacing:.05em}
-.quick-value{display:block;color:#35452a;font-size:17px;white-space:nowrap}
-.quick-map{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border-radius:999px;background:var(--olive-800);color:#fff8e8;text-decoration:none;white-space:nowrap;box-shadow:0 6px 14px #2e422526}
 .section{position:relative;z-index:1;padding:105px clamp(10px,5vw,58px);text-align:center}
 .section-heading{margin:0;color:var(--olive-950);font:italic clamp(37px,5vw,52px)/1.05 var(--serif)}
 .section-subtitle{margin:8px 0 0;color:var(--olive-800);font-size:27px;font-weight:bold}
@@ -96,53 +86,61 @@ a{color:inherit}
 .welcome-copy .eyebrow{margin-bottom:10px}
 .welcome-copy h2{margin:0;color:var(--olive-950);font-size:clamp(29px,3.6vw,40px);line-height:1.55}
 .welcome-copy p{margin:15px 0 0;color:#747a67;font-size:20px;line-height:1.95}
-.details-section{padding-top:35px}
-.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px;text-align:start}
-.detail-card{position:relative;min-height:230px;padding:28px 26px;border:1px solid #e1e3d3;border-radius:25px;background:linear-gradient(145deg,#fffef7,#f1f2e6);box-shadow:0 13px 30px #3143210d;overflow:hidden}
-.detail-card:after{content:"";position:absolute;width:145px;height:145px;right:-72px;bottom:-75px;border:1px solid #b6c39d55;border-radius:50%;box-shadow:0 0 0 18px #b6c39d0b}
-.detail-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:18px;border-radius:16px;background:#e5ebd9;color:var(--olive-800)}
+.details-section{padding:78px clamp(10px,5vw,58px) 96px}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px;text-align:center}
+.detail-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:245px;padding:30px 24px;border:1px solid #e1e3d3;border-radius:25px;background:linear-gradient(145deg,#fffef7,#f1f2e6);box-shadow:0 13px 30px #3143210d;overflow:hidden;text-align:center}
+.detail-card:after{content:"";position:absolute;width:145px;height:145px;right:-72px;bottom:-75px;border:1px solid #b6c39d55;border-radius:50%;box-shadow:0 0 0 18px #b6c39d0b;pointer-events:none}
+.detail-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:17px;border-radius:16px;background:#e5ebd9;color:var(--olive-800)}
 .detail-icon svg{width:23px;height:23px}
 .detail-label{margin:0;color:#879071;font:italic 16px var(--serif);letter-spacing:.12em}
-.detail-value{margin:5px 0 0;color:var(--olive-950);font-size:25px;font-weight:bold}
-.detail-note{margin:4px 0 0;color:#777d6a;font-size:16px}
-.countdown-panel{position:relative;overflow:hidden;margin:20px 0 30px;padding:58px 30px;border-radius:32px;background:radial-gradient(ellipse at 100% 0,#6c8052 0,transparent 45%),linear-gradient(125deg,#2e4027,#53673c);color:#f7f1df;box-shadow:0 22px 48px #2c3d251f}
+.detail-value{margin:7px 0 0;color:var(--olive-950);font-size:25px;font-weight:bold;line-height:1.5}
+.detail-note{margin:7px 0 0;color:#777d6a;font-size:17px;line-height:1.7}
+.map-inline{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 15px;border:1px solid #71845b;border-radius:999px;background:#e8eddd;color:var(--olive-800);font-size:15px;text-decoration:none;transition:background .2s,transform .2s}
+.map-inline:hover{background:#dce5ce;transform:translateY(-2px)}
+.map-inline svg{width:16px;height:16px}.countdown-panel{position:relative;overflow:hidden;margin:28px 0 16px;padding:54px 30px;border-radius:32px;background:radial-gradient(ellipse at 100% 0,#6c8052 0,transparent 45%),linear-gradient(125deg,#2e4027,#53673c);color:#f7f1df;box-shadow:0 22px 48px #2c3d251f}
 .countdown-panel:before{content:"";position:absolute;inset:12px;border:1px solid #e0d3a34a;border-radius:23px;pointer-events:none}
 .countdown-panel .eyebrow{color:#d9d0a9}
 .countdown-panel .section-heading{color:#f5eed9}
 .countdown-panel .section-subtitle{color:#e4d8b5}
-.count-label{margin:17px 0 22px;color:#e4dfc8;font-size:18px}
+.count-label{margin:15px 0 22px;color:#e4dfc8;font-size:18px}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,100px));justify-content:center;gap:13px}
 .count-box{padding:16px 8px;border:1px solid #d9d0a866;border-radius:17px;background:#ffffff0c;backdrop-filter:blur(8px)}
 .count-value{display:block;color:#fff9e9;font:42px/1 var(--serif)}
-.count-unit{display:block;margin-top:8px;color:#ded5b7;font-size:15px}
-.venue-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;margin:10px 0 80px;padding:38px clamp(25px,5vw,60px);border:1px solid #dce2cf;border-radius:28px;background:linear-gradient(115deg,#e8eddd,#f8f6eb);box-shadow:0 16px 35px #30432310;text-align:start}
-.venue-copy .eyebrow{margin-bottom:4px}
-.venue-name{margin:0;color:var(--olive-950);font-size:31px;font-weight:bold}
-.venue-en{margin:0;color:#747a67;font:italic 23px var(--serif)}
-.address{margin:8px 0 0;color:#747a67;font-size:18px}
-.venue-actions{display:flex;align-items:center;gap:12px}
-.map{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid #71845b;border-radius:999px;background:var(--olive-800);color:#fff8e8;text-decoration:none;white-space:nowrap;box-shadow:0 8px 18px #3043231e;transition:transform .2s}
-.map:hover{transform:translateY(-2px)}
-.map svg{width:18px;height:18px}
-.closing{position:relative;overflow:hidden;margin:0 -28px;padding:58px 24px 48px;background:var(--olive-950);color:#f5eed8;text-align:center}
+.count-unit{display:block;margin-top:8px;color:#ded5b7;font-size:15px}.closing{position:relative;overflow:hidden;margin:0 -28px;padding:58px 24px 48px;background:var(--olive-950);color:#f5eed8;text-align:center}
 .closing:before{content:"";position:absolute;inset:12px;border:1px solid #d7c58b55;pointer-events:none}
 .closing-script{margin:0;color:#ddcea0;font:italic clamp(36px,5vw,48px)/1 var(--serif)}
 .closing-ar{margin:10px 0 0;font-size:24px}
 .footer{padding:22px 10px 6px;color:#92947e;text-align:center;font:italic 15px var(--serif);letter-spacing:.1em;direction:ltr}
 html[lang="en"] body{font-family:var(--serif)}
-html[lang="en"] .hero-copy{direction:ltr;text-align:left}
+html[lang="en"] .hero-copy{direction:ltr;text-align:center}
+html[lang="en"] .hero-title{font-family:var(--serif);font-style:italic;direction:ltr;font-size:clamp(35px,4.5vw,58px)}
 html[lang="en"] .hero-title-ar{font-family:var(--serif);font-style:italic}
 html[lang="en"] .welcome-copy{text-align:left}
-html[lang="ar"] .hero-title{direction:rtl;text-align:right;font-family:var(--arabic);font-style:normal}
+html[lang="en"] .detail-label{font-family:var(--serif);font-style:italic;letter-spacing:.12em;font-size:16px}
+html[lang="en"] .detail-value{font-family:var(--serif);font-size:26px}
+html[lang="ar"] body{font-family:var(--arabic)}
+html[lang="ar"] .eyebrow{font:700 19px var(--arabic);letter-spacing:0;text-transform:none}
+html[lang="ar"] .hero-copy{direction:rtl;text-align:center}
+html[lang="ar"] .hero-title{direction:rtl;text-align:center;font:700 clamp(38px,4.7vw,62px)/1.35 var(--arabic)}
+html[lang="ar"] .hero-title-ar{font-family:var(--arabic);font-style:normal;font-size:clamp(27px,3.2vw,36px);line-height:1.6}
+html[lang="ar"] .hero-description{font-family:var(--arabic);font-size:21px;line-height:2.05}
+html[lang="ar"] .section-heading{font-family:var(--arabic);font-style:normal;font-weight:700;line-height:1.45}
+html[lang="ar"] .section-subtitle{font-family:var(--arabic);font-weight:700}
+html[lang="ar"] .welcome-copy h2{font-family:var(--arabic);line-height:1.65}
+html[lang="ar"] .welcome-copy p{font-family:var(--arabic);line-height:2}
+html[lang="ar"] .detail-label{font:700 19px var(--arabic);letter-spacing:0}
+html[lang="ar"] .detail-value{font-family:var(--arabic);font-size:27px;line-height:1.55}
+html[lang="ar"] .detail-note{font-family:var(--arabic);font-size:18px;line-height:1.8}
+html[lang="ar"] .map-inline{font-family:var(--arabic);font-size:17px}
+html[lang="ar"] .count-label,html[lang="ar"] .count-unit,html[lang="ar"] .closing-ar{font-family:var(--arabic)}
+html[lang="ar"] .count-unit{font-size:17px}
+html[lang="ar"] .closing-ar{font-size:26px}
 @media(max-width:900px){
  .shell{padding:0 18px 24px}
  .top{margin-bottom:-82px}
  .hero{min-height:600px;gap:30px;padding:125px 35px 70px}
  .hero-photo img{height:460px}
- .quick-bar{width:calc(100% - 36px);grid-template-columns:repeat(3,1fr);border-radius:26px}
- .quick-map{grid-column:1/-1;justify-self:center;margin-top:12px;min-width:180px}
- .quick-item:nth-child(3){border-inline-end:0}
- .welcome{gap:35px}
+    .welcome{gap:35px}
  .detail-grid{gap:14px}
  .detail-card{padding:23px 20px}
 }
@@ -157,18 +155,13 @@ html[lang="ar"] .hero-title{direction:rtl;text-align:right;font-family:var(--ara
  .lang button{padding:4px 9px;font-size:13px}
  .hero{grid-template-columns:1fr;gap:24px;min-height:auto;padding:105px 19px 65px;border-radius:0 0 26px 26px}
  .hero-copy{grid-row:1;text-align:center;margin:auto}
- .hero-title{font-size:clamp(47px,13vw,64px);text-align:center}
+ .hero-title{font-size:clamp(34px,9.5vw,49px);gap:7px;text-align:center}
  .hero-title-ar{font-size:27px}
- .hero-description{margin:12px auto 19px;font-size:18px}
- .hero-cta{padding:10px 21px}
+ .hero-description{margin:12px auto 0;font-size:18px;line-height:1.95}
  .hero-photo{grid-row:2;justify-self:center;width:min(100%,410px);padding:7px;border-radius:22px;transform:none}
  .hero-photo:before{inset:4px;border-radius:18px}
  .hero-photo img{height:min(112vw,460px);border-radius:15px;object-position:center 48%}
  .photo-caption{right:17px;bottom:16px}
- .quick-bar{width:calc(100% - 20px);grid-template-columns:1fr;margin-top:-22px;padding:12px 15px;border-radius:22px}
- .quick-item{justify-content:flex-start;padding:9px 8px;border-inline-end:0;border-bottom:1px solid #71865a44}
- .quick-item:nth-child(3){border-bottom:0}
- .quick-map{grid-column:auto;width:100%;margin-top:8px}
  .section{padding:72px 14px}
  .welcome{grid-template-columns:1fr;gap:25px}
  .welcome-art{min-height:230px;grid-row:2}
@@ -177,19 +170,15 @@ html[lang="ar"] .hero-title{direction:rtl;text-align:right;font-family:var(--ara
  .welcome-copy p{font-size:18px}
  .details-section{padding-top:30px}
  .detail-grid{grid-template-columns:1fr;gap:13px;margin-top:27px}
- .detail-card{min-height:0;padding:22px 23px}
+ .detail-card{min-height:0;padding:25px 20px}
  .detail-icon{margin-bottom:12px}
- .detail-value{font-size:23px}
- .countdown-panel{margin:0 0 15px;padding:45px 14px;border-radius:24px}
+ .detail-value{font-size:24px}
+ .countdown-panel{margin:22px 0 12px;padding:45px 14px;border-radius:24px}
  .countdown-panel:before{inset:8px;border-radius:18px}
  .count{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  .count-box{padding:13px 3px;border-radius:13px}
  .count-value{font-size:clamp(25px,7vw,34px)}
  .count-unit{font-size:12px}
- .venue-panel{grid-template-columns:1fr;gap:22px;margin:0 0 45px;padding:27px 20px;text-align:center;border-radius:23px}
- .venue-name{font-size:27px}
- .venue-actions{justify-content:center}
- .map{width:100%;justify-content:center}
  .closing{margin:0 -10px;padding:48px 18px 40px}
  .footer{font-size:13px}
 }
@@ -207,7 +196,7 @@ html[lang="ar"] .hero-title{direction:rtl;text-align:right;font-family:var(--ara
     <p class="letter-monogram">M <span style="color:var(--gold)">&amp;</span> M</p>
     <div class="letter-rule"></div>
     <p class="letter-title">You're invited</p>
-    <p class="letter-date">11 · 12 · 2026</p>
+    
    </div>
    <div class="monogram">M &amp; M</div>
    <div class="flap"></div>
@@ -232,48 +221,20 @@ html[lang="ar"] .hero-title{direction:rtl;text-align:right;font-family:var(--ara
   </header>
   <section class="hero" id="home">
    <div class="hero-copy">
-    <p class="eyebrow" data-ar="بكل الحب، ندعوكم" data-en="WITH LOVE, WE INVITE YOU">بكل الحب، ندعوكم</p>
-    <h2 class="hero-title" data-ar="محمد & مروة" data-en="Mohamed & Marwa">محمد & مروة</h2>
-    <p class="hero-title-ar" data-ar="يسعدنا مشاركتكم أجمل لحظاتنا" data-en="Join Us For Our Wedding Day">يسعدنا مشاركتكم أجمل لحظاتنا</p>
-    <p class="hero-description" data-ar="نتمنى أن تكتمل فرحتنا بوجودكم معنا في يوم من أجمل أيام حياتنا." data-en="We would be delighted to have you with us on one of the happiest days of our lives. Your presence will make our celebration even more special.">نتمنى أن تكتمل فرحتنا بوجودكم معنا في يوم من أجمل أيام حياتنا.</p>
-    <a class="hero-cta" href="#details"><span data-ar="تفاصيل الدعوة" data-en="Explore Invitation">تفاصيل الدعوة</span><b aria-hidden="true">↗</b></a>
+    <p class="eyebrow" data-ar="دعوة زفاف" data-en="A WEDDING INVITATION">دعوة زفاف</p>
+    <h2 class="hero-title"><span class="name" data-ar="محمد هشام" data-en="Mohamed Hesham">محمد هشام</span><span class="name-ampersand">&amp;</span><span class="name" data-ar="مروة هشام" data-en="Marwa Hesham">مروة هشام</span></h2>
+    <p class="hero-title-ar" data-ar="بداية حكاية جديدة" data-en="A Beautiful New Beginning">بداية حكاية جديدة</p>
+    <p class="hero-description" data-ar="يسعدنا أن تكونوا جزءًا من هذا اليوم المميز، وأن تشاركونا فرحة بدايتنا." data-en="We would be delighted to have you with us and share the joy of this beautiful new beginning.">يسعدنا أن تكونوا جزءًا من هذا اليوم المميز، وأن تشاركونا فرحة بدايتنا.</p>
    </div>
    <div class="hero-photo">
     <img src="assets/897040482_4527444610905412_3216265235431771690_n.jfif" alt="Mohamed Hesham and Marwa Hesham" fetchpriority="high">
     <span class="photo-caption">Together, forever</span>
    </div>
   </section>
-  <div class="quick-bar" id="details">
-   <div class="quick-item"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg></span><span><span class="quick-label" data-ar="التاريخ" data-en="The Date">التاريخ</span><span class="quick-value" data-ar="الجمعة، 11 ديسمبر" data-en="Friday, 11 December">الجمعة، 11 ديسمبر</span></span></div>
-   <div class="quick-item"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span><span class="quick-label" data-ar="الوقت" data-en="The Time">الوقت</span><span class="quick-value" data-ar="4:00 – 5:00 عصرًا" data-en="4:00 – 5:00 PM">4:00 – 5:00 عصرًا</span></span></div>
-   <div class="quick-item"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span><span><span class="quick-label" data-ar="المكان" data-en="The Venue">المكان</span><span class="quick-value" data-ar="مسجد النور · العباسية" data-en="Al Noor Mosque · Abbasia">مسجد النور · العباسية</span></span></div>
-   <a class="quick-map" href="https://maps.app.goo.gl/oQLdwhAtiUuFybvU8" target="_blank" rel="noopener noreferrer" data-ar="افتح الخريطة" data-en="View Map">افتح الخريطة</a>
-  </div>
-  <section class="section welcome">
-   <div class="welcome-art" aria-hidden="true">
-    <svg viewBox="0 0 500 320" fill="none"><g stroke="#e7dfbf" stroke-width="1.25" stroke-linecap="round"><path d="M42 300C120 220 150 145 177 22M111 220c-39-3-63-29-67-63 38 0 62 23 67 63Zm25-52c-4-38 14-68 46-84 10 37-7 68-46 84Zm25-67c-35-12-53-42-49-78 35 8 55 39 49 78Zm-45 95c-34 7-63-11-78-42 35-8 65 8 78 42ZM458 300c-78-80-108-155-135-278m-19 198c39-3 63-29 67-63-38 0-62 23-67 63Zm-25-52c4-38-14-68-46-84-10 37 7 68 46 84Zm-25-67c35-12 53-42 49-78-35 8-55 39-49 78Zm45 95c34 7 63-11 78-42-35-8-65 8-78 42Z"/></g></svg>
-    <div class="welcome-monogram">M <span style="color:var(--gold-light)">&amp;</span> M</div>
-   </div>
-   <div class="welcome-copy">
-    <p class="eyebrow" data-ar="حكاية يوم مميز" data-en="A DAY TO REMEMBER">حكاية يوم مميز</p>
-    <h2 data-ar="قلوبنا اختارت، وفرحتنا تكبر بوجودكم." data-en="Two hearts, one beautiful beginning.">قلوبنا اختارت، وفرحتنا تكبر بوجودكم.</h2>
-    <p data-ar="بكل الود والمحبة، ندعوكم لمشاركتنا لحظات فرحتنا. حضوركم يضيف لهذا اليوم معنى أجمل وذكرى لا تُنسى." data-en="With love and joy, we invite you to share this special moment with us. Your presence will make our day even more meaningful and memorable.">بكل الود والمحبة، ندعوكم لمشاركتنا لحظات فرحتنا. حضوركم يضيف لهذا اليوم معنى أجمل وذكرى لا تُنسى.</p>
-   </div>
-  </section>
-  <section class="section details-section">
-   <p class="eyebrow" data-ar="كل التفاصيل في مكان واحد" data-en="ALL THE DETAILS">كل التفاصيل في مكان واحد</p>
-   <h2 class="section-heading" data-ar="موعد لقائنا" data-en="The Wedding Details">موعد لقائنا</h2>
-   <p class="section-subtitle" data-ar="يسعدنا وجودكم" data-en="We Can't Wait To See You">يسعدنا وجودكم</p>
-   <div class="detail-grid">
-    <article class="detail-card"><span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg></span><p class="detail-label" data-ar="التاريخ" data-en="THE DATE">التاريخ</p><h3 class="detail-value" data-ar="الجمعة 11/12/2026" data-en="Friday · 11 Dec 2026">الجمعة 11/12/2026</h3><p class="detail-note" data-ar="الحادي عشر من ديسمبر 2026" data-en="The eleventh of December, 2026">الحادي عشر من ديسمبر 2026</p></article>
-    <article class="detail-card"><span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><p class="detail-label" data-ar="الوقت" data-en="THE TIME">الوقت</p><h3 class="detail-value" data-ar="4:00 – 5:00 عصرًا" data-en="4:00 – 5:00 PM">4:00 – 5:00 عصرًا</h3><p class="detail-note" data-ar="من الرابعة إلى الخامسة مساءً" data-en="From four until five in the afternoon">من الرابعة إلى الخامسة مساءً</p></article>
-    <article class="detail-card"><span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span><p class="detail-label" data-ar="المكان" data-en="THE VENUE">المكان</p><h3 class="detail-value" data-ar="مسجد النور" data-en="Al Noor Mosque">مسجد النور</h3><p class="detail-note" data-ar="العباسية، القاهرة" data-en="Abbasia, Cairo, Egypt">العباسية، القاهرة</p></article>
-   </div>
-  </section>
-  <section class="countdown-panel">
-   <p class="eyebrow" data-ar="اللحظة المنتظرة تقترب" data-en="THE DAY IS GETTING CLOSER">اللحظة المنتظرة تقترب</p>
-   <h2 class="section-heading" data-ar="باقي على فرحتنا" data-en="Counting Down To Our Day">باقي على فرحتنا</h2>
-   <p class="count-label" data-ar="الوقت المتبقي حتى بداية الاحتفال" data-en="Time left until our celebration begins">الوقت المتبقي حتى بداية الاحتفال</p>
+  <section class="countdown-panel" aria-label="Wedding countdown">
+   <p class="eyebrow" data-ar="نعدّ الأيام حتى نلتقي" data-en="COUNTING THE DAYS UNTIL WE MEET">نعدّ الأيام حتى نلتقي</p>
+   <h2 class="section-heading" data-ar="باقي على لقائنا" data-en="Until We Celebrate Together">باقي على لقائنا</h2>
+   <p class="count-label" data-ar="الوقت المتبقي حتى بداية احتفالنا" data-en="Time left until our celebration begins">الوقت المتبقي حتى بداية احتفالنا</p>
    <div class="count">
     <div class="count-box"><span class="count-value" id="days">00</span><span class="count-unit" data-ar="يوم" data-en="Days">يوم</span></div>
     <div class="count-box"><span class="count-value" id="hours">00</span><span class="count-unit" data-ar="ساعة" data-en="Hours">ساعة</span></div>
@@ -281,20 +242,46 @@ html[lang="ar"] .hero-title{direction:rtl;text-align:right;font-family:var(--ara
     <div class="count-box"><span class="count-value" id="seconds">00</span><span class="count-unit" data-ar="ثانية" data-en="Seconds">ثانية</span></div>
    </div>
   </section>
-  <section class="venue-panel" id="location">
-   <div class="venue-copy">
-    <p class="eyebrow" data-ar="يسعدنا لقاؤكم هنا" data-en="WE'LL MEET YOU HERE">يسعدنا لقاؤكم هنا</p>
-    <h2 class="venue-name" data-ar="مسجد النور" data-en="Al Noor Mosque">مسجد النور</h2>
-    <p class="venue-en">Al Noor Mosque</p>
-    <p class="address" data-ar="العباسية، القاهرة" data-en="Abbasia, Cairo, Egypt">العباسية، القاهرة</p>
+  <section class="section welcome">
+   <div class="welcome-art" aria-hidden="true">
+    <svg viewBox="0 0 500 320" fill="none"><g stroke="#e7dfbf" stroke-width="1.25" stroke-linecap="round"><path d="M42 300C120 220 150 145 177 22M111 220c-39-3-63-29-67-63 38 0 62 23 67 63Zm25-52c-4-38 14-68 46-84 10 37-7 68-46 84Zm25-67c-35-12-53-42-49-78 35 8 55 39 49 78Zm-45 95c-34 7-63-11-78-42 35-8 65 8 78 42ZM458 300c-78-80-108-155-135-278m-19 198c39-3 63-29 67-63-38 0-62 23-67 63Zm-25-52c4-38-14-68-46-84-10 37 7 68 46 84Zm-25-67c35-12 53-42 49-78-35 8-55 39-49 78Zm45 95c34 7 63-11 78-42-35-8-65 8-78 42Z"/></g></svg>
+    <div class="welcome-monogram">M <span style="color:var(--gold-light)">&amp;</span> M</div>
    </div>
-   <div class="venue-actions"><a class="map" href="https://maps.app.goo.gl/oQLdwhAtiUuFybvU8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg><span data-ar="افتح الموقع على الخريطة" data-en="Open Location on Map">افتح الموقع على الخريطة</span></a></div>
+   <div class="welcome-copy">
+    <p class="eyebrow" data-ar="بكل حب، ننتظركم" data-en="WITH LOVE, WE LOOK FORWARD TO SEEING YOU">بكل حب، ننتظركم</p>
+    <h2 data-ar="وجودكم يجعل فرحتنا أجمل" data-en="Your Presence Makes Our Joy Complete">وجودكم يجعل فرحتنا أجمل</h2>
+    <p data-ar="نتطلع إلى لقائكم ومشاركتكم لحظةً ستبقى ذكرى جميلة في قلوبنا." data-en="We look forward to seeing you and sharing a moment that will remain a beautiful memory in our hearts.">نتطلع إلى لقائكم ومشاركتكم لحظةً ستبقى ذكرى جميلة في قلوبنا.</p>
+   </div>
+  </section>
+  <section class="section details-section" id="details">
+   <p class="eyebrow" data-ar="تفاصيل المناسبة" data-en="THE EVENT DETAILS">تفاصيل المناسبة</p>
+   <h2 class="section-heading" data-ar="موعد لقائنا" data-en="The Wedding Details">موعد لقائنا</h2>
+   <p class="section-subtitle" data-ar="ننتظركم بكل حب" data-en="We Can't Wait To See You">ننتظركم بكل حب</p>
+   <div class="detail-grid">
+    <article class="detail-card">
+     <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg></span>
+     <p class="detail-label" data-ar="التاريخ" data-en="THE DATE">التاريخ</p>
+     <h3 class="detail-value" data-ar="الجمعة، 11 ديسمبر 2026" data-en="Friday · 11 December 2026">الجمعة، 11 ديسمبر 2026</h3>
+    </article>
+    <article class="detail-card">
+     <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+     <p class="detail-label" data-ar="الوقت" data-en="THE TIME">الوقت</p>
+     <h3 class="detail-value" data-ar="من 4:00 إلى 5:00 مساءً" data-en="4:00 – 5:00 PM">من 4:00 إلى 5:00 مساءً</h3>
+    </article>
+    <article class="detail-card" id="location">
+     <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+     <p class="detail-label" data-ar="المكان" data-en="THE VENUE">المكان</p>
+     <h3 class="detail-value" data-ar="مسجد النور" data-en="Al Noor Mosque">مسجد النور</h3>
+     <p class="detail-note" data-ar="العباسية، القاهرة" data-en="Abbasia, Cairo, Egypt">العباسية، القاهرة</p>
+     <a class="map-inline" href="https://maps.app.goo.gl/oQLdwhAtiUuFybvU8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg><span data-ar="عرض الموقع على الخريطة" data-en="View Location on Map">عرض الموقع على الخريطة</span></a>
+    </article>
+   </div>
   </section>
   <section class="closing">
    <p class="closing-script">With Love</p>
    <p class="closing-ar" data-ar="وجودكم هو أجمل هدية" data-en="Your presence is the greatest gift">وجودكم هو أجمل هدية</p>
   </section>
-  <footer class="footer">MOHAMED &amp; MARWA · 11.12.2026</footer>
+  <footer class="footer">MOHAMED &amp; MARWA</footer>
  </div>
 </main>
 <script>
