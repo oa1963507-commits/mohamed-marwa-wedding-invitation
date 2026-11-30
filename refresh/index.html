@@ -204,6 +204,103 @@ html[lang="ar"] .closing-ar{font-size:26px}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* === Olive & Ivory · Interactive 3D design system === */
+:root{--depth-shadow:0 28px 60px #27351f20;--depth-shadow-strong:0 38px 82px #1e2d1a30;--gold-edge:#c7b27a;--glass-white:#fffdf0b8;--scene-perspective:1500px}
+html{background:#f4f2e7}
+body{background:radial-gradient(ellipse at 7% 18%,#e7ecd9 0,transparent 34%),radial-gradient(ellipse at 94% 65%,#eee8d5 0,transparent 36%),var(--ivory)}
+.shell{perspective:var(--scene-perspective);transform-style:preserve-3d}
+.top{transform:perspective(1100px) rotateX(2deg) translateZ(28px);transform-style:preserve-3d;border-color:#fff9e7;box-shadow:0 18px 38px #29371b20,0 4px 0 #fff9e8,inset 0 1px 0 #fff;transition:transform .45s cubic-bezier(.2,.75,.2,1),box-shadow .45s}
+.top:after{content:"";position:absolute;inset:3px;border:1px solid #c5b47b30;border-radius:inherit;pointer-events:none;transform:translateZ(8px)}
+.hero{isolation:isolate;perspective:1500px;transform-style:preserve-3d;box-shadow:inset 0 -1px 0 #b6a36b44,0 20px 55px #34452b0b}
+.hero:before{transform:translateZ(-24px) rotateX(4deg)}
+.hero:after{content:"";position:absolute;z-index:0;right:-225px;bottom:-265px;width:560px;height:560px;border:1px solid #b69b6240;border-radius:50%;box-shadow:0 0 0 26px #b69b620b,0 0 0 54px #b69b6208,0 0 0 84px #b69b6205;transform:rotateX(66deg) translateZ(-30px);pointer-events:none}
+.hero-copy{transform:translateZ(42px);transform-style:preserve-3d}
+.hero-copy .eyebrow{transform:translateZ(16px);text-shadow:0 1px #fff}
+.kitab-intro{position:relative;border:1px solid #c1ad796e;border-radius:18px;background:linear-gradient(145deg,#fffef8,#f2efdf);box-shadow:0 16px 30px #35452a16,0 4px 0 #e1d8bd,inset 0 1px 0 #fff;transform:perspective(1000px) rotateX(2deg) translateZ(24px);transform-style:preserve-3d}
+.kitab-intro:before{content:"";position:absolute;inset:6px;border:1px solid #c2b17d65;border-radius:12px;pointer-events:none;transform:translateZ(7px)}
+.kitab-intro:after{content:"✦";position:absolute;top:-13px;left:50%;padding:0 10px;color:#b69b62;background:var(--ivory);font-size:16px;transform:translate3d(-50%,0,18px)}
+.hero-title{transform:translateZ(46px);text-shadow:0 1px 0 #fff,0 3px 0 #e5e0ce,0 8px 18px #35452a16}
+.hero-title-ar{transform:translateZ(34px);text-shadow:0 2px 12px #fff9}
+.hero-description{transform:translateZ(22px)}
+.hero-photo{--tilt-y:-7deg;--lift:42px;transform:perspective(1350px) rotateX(var(--tilt-x,2deg)) rotateY(var(--tilt-y)) rotateZ(1deg) translateZ(var(--lift));transform-style:preserve-3d;will-change:transform;border:1px solid #b9a36c;background:linear-gradient(145deg,#fffef8,#e9e2ca);box-shadow:0 34px 72px #29371b30,0 8px 0 #d8cba8,0 10px 0 #fffdf0,inset 0 1px 0 #fff;transition:transform .55s cubic-bezier(.2,.75,.2,1),box-shadow .55s;animation:photo-hover 8s ease-in-out infinite}
+.hero-photo:before{inset:6px;border-color:#c0ad7b;border-radius:23px;transform:translateZ(12px)}
+.hero-photo:after{content:"";position:absolute;z-index:-1;inset:12px;border:1px solid #b9a36c80;border-radius:25px;background:linear-gradient(145deg,#e7dfc8,#b6a477);box-shadow:0 22px 38px #26351f30;transform:translate3d(0,17px,-28px)}
+.hero-photo img{position:relative;transform:translateZ(15px);box-shadow:0 8px 24px #27351f22}
+.photo-caption{transform:translateZ(44px);box-shadow:0 8px 18px #29371b20,inset 0 1px #fff}
+@keyframes photo-hover{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.section{transform-style:preserve-3d;perspective:1300px}
+.countdown-panel{transform:perspective(1300px) rotateX(1.4deg) translateZ(18px);transform-style:preserve-3d;border:1px solid #c9b77d77;box-shadow:0 30px 60px #24351f30,0 7px 0 #263a25,inset 0 1px 0 #ffffff38}
+.countdown-panel:before{transform:translateZ(10px);box-shadow:inset 0 1px #fff3}
+.countdown-panel:after{content:"";position:absolute;right:-115px;top:-180px;width:340px;height:340px;border:1px solid #e4d8ad35;border-radius:50%;box-shadow:0 0 0 24px #e4d8ad0a,0 0 0 52px #e4d8ad08;transform:rotateX(64deg) translateZ(-10px);pointer-events:none}
+.count{perspective:900px;transform-style:preserve-3d}
+.count-box{position:relative;isolation:isolate;transform:perspective(750px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateZ(var(--lift,9px));transform-style:preserve-3d;border:1px solid #e6d9ad99;background:linear-gradient(145deg,#ffffff20,#ffffff08);box-shadow:0 10px 18px #1c2c1b25,inset 0 1px #fff4;transition:transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .35s}
+.count-box:before{content:"";position:absolute;z-index:-1;inset:4px;border-radius:12px;background:linear-gradient(145deg,#718354,#3c512f);box-shadow:0 8px 0 #243820,0 12px 18px #15231555;transform:translate3d(0,7px,-12px)}
+.count-value{transform:translateZ(24px);text-shadow:0 3px 0 #d7c99c55,0 8px 16px #14211555}
+.count-unit{transform:translateZ(15px)}
+.welcome{perspective:1450px;transform-style:preserve-3d}
+.welcome-art{--tilt-y:7deg;--lift:32px;transform:perspective(1200px) rotateX(var(--tilt-x,3deg)) rotateY(var(--tilt-y)) translateZ(var(--lift));transform-style:preserve-3d;will-change:transform;border:1px solid #c7b47a;box-shadow:0 32px 60px #29371b2e,0 8px 0 #34472d,inset 0 1px 0 #fff4;animation:art-hover 9s ease-in-out infinite}
+@keyframes art-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.welcome-art:before{transform:translateZ(20px) rotateX(8deg);box-shadow:0 0 0 16px #e4d8ad0b,0 0 28px #e4d8ad18}
+.welcome-art:after{transform:translateZ(9px) rotateX(8deg)}
+.welcome-art svg{transform:translateZ(35px);filter:drop-shadow(0 5px 8px #17241435)}
+.welcome-monogram{transform:translateZ(76px) rotateX(-3deg);text-shadow:0 1px 0 #fff3,0 4px 0 #b7a878,0 9px 0 #435537,0 18px 28px #17241475}
+.welcome-copy{transform:translateZ(30px);transform-style:preserve-3d}
+.welcome-copy h2{text-shadow:0 2px 0 #fff,0 7px 16px #33432a12}
+.detail-grid{perspective:1450px;transform-style:preserve-3d}
+.detail-card{--lift:0px;position:relative;isolation:isolate;transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateZ(var(--lift));transform-style:preserve-3d;will-change:transform;border:1px solid #d5cfb4;background:linear-gradient(145deg,#fffef8 0%,#f3f2e7 58%,#e9eddf 100%);box-shadow:0 18px 30px #31432112,0 5px 0 #ded9c5,inset 0 1px 0 #fff;transition:transform .45s cubic-bezier(.2,.75,.2,1),box-shadow .45s}
+.detail-card:before{content:"";position:absolute;z-index:-1;inset:8px;border-radius:19px;background:linear-gradient(145deg,#fffdf2,#e7e8d9);box-shadow:0 13px 22px #29371b0d;transform:translate3d(0,8px,-16px)}
+.detail-card:after{transform:translateZ(5px)}
+.detail-icon{transform:translateZ(38px) rotateX(-5deg);border:1px solid #c0b17f88;background:linear-gradient(145deg,#f7f6e8,#dce5cf);box-shadow:0 8px 14px #3b4b2b1c,0 3px 0 #d0d8c0,inset 0 1px #fff}
+.detail-icon svg{filter:drop-shadow(0 2px 1px #fff8)}
+.detail-label,.detail-value,.detail-note{transform:translateZ(25px)}
+.detail-value{text-shadow:0 1px 0 #fff,0 5px 12px #34452b12}
+.map-inline{transform:translateZ(30px);box-shadow:0 7px 14px #33442a18,0 3px 0 #c4cfb1,inset 0 1px #fff;transition:transform .3s,box-shadow .3s,background .3s}
+.map-inline:hover{transform:translateY(-3px) translateZ(36px) rotateX(-5deg);box-shadow:0 12px 20px #33442a25,0 4px 0 #b8c5a4}
+.closing{perspective:1300px;transform-style:preserve-3d;border-top:1px solid #b69b6277;box-shadow:0 -10px 35px #29371b0b,inset 0 1px #fff2}
+.closing:before{transform:translateZ(14px);box-shadow:inset 0 1px #fff2}
+.closing:after{content:"";position:absolute;left:50%;top:50%;width:370px;height:370px;border:1px solid #d7c58b24;border-radius:50%;box-shadow:0 0 0 24px #d7c58b08,0 0 0 52px #d7c58b06;transform:translate(-50%,-50%) rotateX(67deg) translateZ(-20px);pointer-events:none}
+.closing-script{position:relative;z-index:1;transform:translateZ(48px) rotateX(-3deg);text-shadow:0 1px 0 #fff3,0 4px 0 #9c8757,0 10px 22px #0005}
+.closing-ar{position:relative;z-index:1;transform:translateZ(30px);text-shadow:0 3px 16px #0003}
+.footer{text-shadow:0 2px 0 #fff,0 5px 12px #34452b18}
+.map-inline:focus-visible,.lang button:focus-visible,.intro-butterfly:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.js [data-reveal]{opacity:0;filter:blur(7px);transform:translate3d(0,42px,-36px) rotateX(5deg);transform-origin:50% 50%;transition:opacity .9s ease,transform 1.05s cubic-bezier(.18,.72,.18,1),filter .9s ease}
+.js [data-reveal].is-visible{opacity:1;filter:none;transform:translate3d(0,0,0) rotateX(0)}
+.js .countdown-panel[data-reveal].is-visible{transform:perspective(1300px) rotateX(1.4deg) translateZ(18px)}
+.js .closing[data-reveal].is-visible{transform:perspective(1300px) translateZ(8px)}
+.js .welcome-copy[data-reveal].is-visible{transform:translateZ(30px)}
+.js .detail-grid[data-reveal].is-visible{transform:translateZ(8px)}
+@media(hover:hover) and (pointer:fine){
+ .detail-card:hover{--lift:12px;box-shadow:0 30px 44px #31432124,0 8px 0 #d4cfb9,inset 0 1px 0 #fff}
+ .count-box:hover{--lift:17px;box-shadow:0 18px 26px #17231545,0 3px 0 #c9bc91,inset 0 1px #fff5}
+ .top:hover{box-shadow:0 22px 44px #29371b27,0 4px 0 #fff9e8,inset 0 1px 0 #fff}
+}
+@media(max-width:900px){
+ .hero-photo{--tilt-y:-3deg;--lift:22px}
+ .welcome-art{--tilt-y:3deg;--lift:18px}
+ .detail-card{--lift:0px}
+}
+@media(max-width:640px){
+ .hero:after{width:300px;height:300px;right:-175px;bottom:-165px}
+ .hero-copy{transform:translateZ(16px)}
+ .kitab-intro{transform:perspective(900px) rotateX(1deg) translateZ(12px)}
+ .hero-title{transform:translateZ(18px)}
+ .hero-title-ar,.hero-description{transform:translateZ(12px)}
+ .hero-photo{--tilt-x:1deg;--tilt-y:-2deg;--lift:14px;transform:perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(var(--lift));animation:none}
+ .welcome-art{--tilt-x:1deg;--tilt-y:0deg;--lift:12px;animation:none}
+ .welcome-monogram{transform:translateZ(36px);font-size:78px}
+ .detail-card{transform:perspective(900px) rotateX(1deg) translateZ(3px)}
+ .countdown-panel{transform:perspective(1000px) rotateX(1deg) translateZ(6px)}
+ .count-box{--lift:5px}
+ .closing:after{width:270px;height:270px}
+ .js [data-reveal]{transform:translate3d(0,25px,-12px) rotateX(2deg)}
+ .js .countdown-panel[data-reveal].is-visible{transform:perspective(1000px) rotateX(1deg) translateZ(6px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-photo,.welcome-art{animation:none!important;translate:none!important}
+ .js [data-reveal]{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -234,7 +331,7 @@ html[lang="ar"] .closing-ar{font-size:26px}
 </section>
 <main class="page" id="page">
  <div class="shell">
-  <header class="top">
+  <header class="top" data-tilt="soft">
    <a class="mark" href="#home" aria-label="Mohamed and Marwa">M <span style="color:var(--gold)">&amp;</span> M <small data-ar="دعوة كتب كتاب" data-en="Marriage Contract Invitation">دعوة كتب كتاب</small></a>
    <nav class="nav-links" aria-label="Main navigation">
     <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
@@ -256,28 +353,28 @@ html[lang="ar"] .closing-ar{font-size:26px}
     <p class="hero-title-ar" data-ar="بداية حكاية جديدة" data-en="A Beautiful New Beginning">بداية حكاية جديدة</p>
     <p class="hero-description" data-ar="يسعدنا أن تكونوا جزءًا من هذا اليوم المميز، وأن تشاركونا فرحة بدايتنا." data-en="We would be delighted to have you with us and share the joy of this beautiful new beginning.">يسعدنا أن تكونوا جزءًا من هذا اليوم المميز، وأن تشاركونا فرحة بدايتنا.</p>
    </div>
-   <div class="hero-photo">
+   <div class="hero-photo" data-tilt="strong">
     <img src="assets/897040482_4527444610905412_3216265235431771690_n.jfif" alt="Mohamed Hesham and Marwa Hesham" fetchpriority="high">
     <span class="photo-caption">Together, forever</span>
    </div>
   </section>
-  <section class="countdown-panel" aria-label="Wedding countdown">
+  <section class="countdown-panel" aria-label="Wedding countdown" data-reveal="rise">
    <p class="eyebrow" data-ar="نعدّ الأيام حتى نلتقي" data-en="COUNTING THE DAYS UNTIL WE MEET">نعدّ الأيام حتى نلتقي</p>
    <h2 class="section-heading" data-ar="باقي على لقائنا" data-en="Until We Celebrate Together">باقي على لقائنا</h2>
    <p class="count-label" data-ar="الوقت المتبقي حتى بداية احتفالنا" data-en="Time left until our celebration begins">الوقت المتبقي حتى بداية احتفالنا</p>
    <div class="count">
-    <div class="count-box"><span class="count-value" id="days">00</span><span class="count-unit" data-ar="يوم" data-en="Days">يوم</span></div>
-    <div class="count-box"><span class="count-value" id="hours">00</span><span class="count-unit" data-ar="ساعة" data-en="Hours">ساعة</span></div>
-    <div class="count-box"><span class="count-value" id="minutes">00</span><span class="count-unit" data-ar="دقيقة" data-en="Minutes">دقيقة</span></div>
-    <div class="count-box"><span class="count-value" id="seconds">00</span><span class="count-unit" data-ar="ثانية" data-en="Seconds">ثانية</span></div>
+    <div class="count-box" data-tilt="soft"><span class="count-value" id="days">00</span><span class="count-unit" data-ar="يوم" data-en="Days">يوم</span></div>
+    <div class="count-box" data-tilt="soft"><span class="count-value" id="hours">00</span><span class="count-unit" data-ar="ساعة" data-en="Hours">ساعة</span></div>
+    <div class="count-box" data-tilt="soft"><span class="count-value" id="minutes">00</span><span class="count-unit" data-ar="دقيقة" data-en="Minutes">دقيقة</span></div>
+    <div class="count-box" data-tilt="soft"><span class="count-value" id="seconds">00</span><span class="count-unit" data-ar="ثانية" data-en="Seconds">ثانية</span></div>
    </div>
   </section>
   <section class="section welcome">
-   <div class="welcome-art" aria-hidden="true">
+   <div class="welcome-art" aria-hidden="true" data-tilt="strong">
     <svg viewBox="0 0 500 320" fill="none"><g stroke="#e7dfbf" stroke-width="1.25" stroke-linecap="round"><path d="M42 300C120 220 150 145 177 22M111 220c-39-3-63-29-67-63 38 0 62 23 67 63Zm25-52c-4-38 14-68 46-84 10 37-7 68-46 84Zm25-67c-35-12-53-42-49-78 35 8 55 39 49 78Zm-45 95c-34 7-63-11-78-42 35-8 65 8 78 42ZM458 300c-78-80-108-155-135-278m-19 198c39-3 63-29 67-63-38 0-62 23-67 63Zm-25-52c4-38-14-68-46-84-10 37 7 68 46 84Zm-25-67c35-12 53-42 49-78-35 8-55 39-49 78Zm45 95c34 7 63-11 78-42-35-8-65 8-78 42Z"/></g></svg>
     <div class="welcome-monogram">M <span style="color:var(--gold-light)">&amp;</span> M</div>
    </div>
-   <div class="welcome-copy">
+   <div class="welcome-copy" data-reveal="rise">
     <p class="eyebrow" data-ar="بكل حب، ننتظركم" data-en="WITH LOVE, WE LOOK FORWARD TO SEEING YOU">بكل حب، ننتظركم</p>
     <h2 data-ar="وجودكم يجعل فرحتنا أجمل" data-en="Your Presence Makes Our Joy Complete">وجودكم يجعل فرحتنا أجمل</h2>
     <p data-ar="نتطلع إلى لقائكم ومشاركتكم لحظةً ستبقى ذكرى جميلة في قلوبنا." data-en="We look forward to seeing you and sharing a moment that will remain a beautiful memory in our hearts.">نتطلع إلى لقائكم ومشاركتكم لحظةً ستبقى ذكرى جميلة في قلوبنا.</p>
@@ -287,18 +384,18 @@ html[lang="ar"] .closing-ar{font-size:26px}
    <p class="eyebrow" data-ar="تفاصيل المناسبة" data-en="THE EVENT DETAILS">تفاصيل المناسبة</p>
    <h2 class="section-heading" data-ar="موعد لقائنا" data-en="The Wedding Details">موعد لقائنا</h2>
    <p class="section-subtitle" data-ar="ننتظركم بكل حب" data-en="We Can't Wait To See You">ننتظركم بكل حب</p>
-   <div class="detail-grid">
-    <article class="detail-card">
+   <div class="detail-grid" data-reveal="rise">
+    <article class="detail-card" data-tilt="soft">
      <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg></span>
      <p class="detail-label" data-ar="التاريخ" data-en="THE DATE">التاريخ</p>
      <h3 class="detail-value" data-ar="الجمعة، 11 ديسمبر 2026" data-en="Friday · 11 December 2026">الجمعة، 11 ديسمبر 2026</h3>
     </article>
-    <article class="detail-card">
+    <article class="detail-card" data-tilt="soft">
      <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
      <p class="detail-label" data-ar="الوقت" data-en="THE TIME">الوقت</p>
      <h3 class="detail-value" data-ar="من 4:00 إلى 5:00 مساءً" data-en="4:00 – 5:00 PM">من 4:00 إلى 5:00 مساءً</h3>
     </article>
-    <article class="detail-card" id="location">
+    <article class="detail-card" id="location" data-tilt="soft">
      <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
      <p class="detail-label" data-ar="المكان" data-en="THE VENUE">المكان</p>
      <h3 class="detail-value" data-ar="مسجد النور" data-en="Al Noor Mosque">مسجد النور</h3>
@@ -307,7 +404,7 @@ html[lang="ar"] .closing-ar{font-size:26px}
     </article>
    </div>
   </section>
-  <section class="closing">
+  <section class="closing" data-reveal="rise">
    <p class="closing-script">With Love</p>
    <p class="closing-ar" data-ar="وجودكم هو أجمل هدية" data-en="Your presence is the greatest gift">وجودكم هو أجمل هدية</p>
   </section>
@@ -365,6 +462,45 @@ function updateCountdown(){
 updateCountdown();
 window.setInterval(updateCountdown,1000);
 document.body.style.overflow="hidden";
+
+document.documentElement.classList.add("js");
+const revealItems=document.querySelectorAll("[data-reveal]");
+if(reducedMotion||!("IntersectionObserver" in window)){
+ revealItems.forEach(item=>item.classList.add("is-visible"));
+}else{
+ const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("is-visible");
+    revealObserver.unobserve(entry.target);
+   }
+  });
+ },{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+ revealItems.forEach(item=>revealObserver.observe(item));
+}
+const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+if(finePointer&&!reducedMotion){
+ document.querySelectorAll("[data-tilt]").forEach(item=>{
+  const strength=item.dataset.tilt==="strong"?7:item.dataset.tilt==="medium"?5:3.5;
+  item.addEventListener("pointermove",event=>{
+   const rect=item.getBoundingClientRect();
+   const x=(event.clientX-rect.left)/rect.width-.5;
+   const y=(event.clientY-rect.top)/rect.height-.5;
+   item.style.setProperty("--tilt-x",(-y*strength).toFixed(2)+"deg");
+   item.style.setProperty("--tilt-y",(x*strength).toFixed(2)+"deg");
+   item.style.setProperty("--glow-x",((x+.5)*100).toFixed(1)+"%");
+   item.style.setProperty("--glow-y",((y+.5)*100).toFixed(1)+"%");
+   item.style.setProperty("--lift",item.classList.contains("hero-photo")?"48px":item.classList.contains("welcome-art")?"36px":"12px");
+  },{passive:true});
+  item.addEventListener("pointerleave",()=>{
+   item.style.removeProperty("--tilt-x");
+   item.style.removeProperty("--tilt-y");
+   item.style.removeProperty("--glow-x");
+   item.style.removeProperty("--glow-y");
+   item.style.removeProperty("--lift");
+  });
+ });
+}
 </script>
 </body>
 </html>
