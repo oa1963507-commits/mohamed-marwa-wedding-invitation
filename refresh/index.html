@@ -371,6 +371,73 @@ body{background:radial-gradient(ellipse at 7% 18%,#e7ecd9 0,transparent 34%),rad
  .butterfly-wing-image.left,.butterfly-wing-image.right,.intro-butterfly{animation:none!important}
 }
 
+
+/* === Butterfly motion refinement: natural hover, asymmetric wingbeat, graceful takeoff === */
+.intro-butterfly{
+ transform-origin:50% 55%;
+ transform-style:preserve-3d;
+ will-change:transform,opacity;
+ animation:butterfly-hover 3.6s ease-in-out infinite;
+ transition:filter .35s ease,scale .18s ease;
+ filter:drop-shadow(0 9px 13px #1c291944);
+}
+.intro-butterfly:active{scale:.96}
+.butterfly-wing-image{
+ transform-style:preserve-3d;
+ backface-visibility:hidden;
+ will-change:transform;
+}
+.butterfly-wing-image.left{
+ transform-origin:100% 52%;
+ animation:butterfly-wingbeat-left .78s cubic-bezier(.38,.04,.62,.96) infinite;
+}
+.butterfly-wing-image.right{
+ transform-origin:0% 52%;
+ animation:butterfly-wingbeat-right .78s cubic-bezier(.38,.04,.62,.96) -.09s infinite;
+}
+.butterfly-body-image{will-change:transform}
+@keyframes butterfly-hover{
+ 0%,100%{translate:0 0;rotate:0deg}
+ 24%{translate:-1px -3px;rotate:-1deg}
+ 52%{translate:1px -7px;rotate:1.15deg}
+ 78%{translate:2px -2px;rotate:-.45deg}
+}
+@keyframes butterfly-wingbeat-left{
+ 0%{transform:perspective(760px) rotateY(0deg) scaleX(1)}
+ 29%{transform:perspective(760px) rotateY(-54deg) scaleX(.9)}
+ 43%{transform:perspective(760px) rotateY(-59deg) scaleX(.86)}
+ 100%{transform:perspective(760px) rotateY(0deg) scaleX(1)}
+}
+@keyframes butterfly-wingbeat-right{
+ 0%{transform:perspective(760px) rotateY(0deg) scaleX(1)}
+ 29%{transform:perspective(760px) rotateY(54deg) scaleX(.9)}
+ 43%{transform:perspective(760px) rotateY(59deg) scaleX(.86)}
+ 100%{transform:perspective(760px) rotateY(0deg) scaleX(1)}
+}
+.cover.opening .intro-butterfly{
+ animation:butterfly-takeoff 1.65s cubic-bezier(.18,.72,.2,1) forwards;
+ pointer-events:none;
+}
+.cover.opening .butterfly-wing-image.left{animation-duration:.34s}
+.cover.opening .butterfly-wing-image.right{animation-duration:.32s;animation-delay:-.07s}
+@keyframes butterfly-takeoff{
+ 0%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}
+ 9%{transform:translate(-50%,-48%) scale(.93) rotate(-2deg);opacity:1}
+ 23%{transform:translate(-48%,-78%) scale(1.04) rotate(3deg);opacity:1}
+ 52%{transform:translate(-35%,-178%) scale(.94) rotate(8deg);opacity:1}
+ 78%{transform:translate(8%,-282%) scale(.8) rotate(14deg);opacity:.82}
+ 100%{transform:translate(58%,-360%) scale(.64) rotate(20deg);opacity:0}
+}
+@media(max-width:640px){
+ .intro-butterfly{width:154px;height:112px}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-butterfly,.butterfly-wing-image.left,.butterfly-wing-image.right{
+  animation:none!important;transition:none!important;
+ }
+ .cover.opening .intro-butterfly{opacity:0}
+}
+
 </style>
 </head>
 <body>
