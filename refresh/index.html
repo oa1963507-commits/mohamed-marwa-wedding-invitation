@@ -303,6 +303,64 @@ body{background:radial-gradient(ellipse at 7% 18%,#e7ecd9 0,transparent 34%),rad
  .js [data-reveal]{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
 }
 
+
+/* === Invitation-wide refinement: realistic butterfly, complete mobile header, flat typography === */
+.intro-butterfly{
+ width:164px;height:120px;overflow:visible;perspective:900px;transform-style:preserve-3d;
+ filter:drop-shadow(0 10px 12px #1c291955);
+}
+.butterfly-wing-image,.butterfly-body-image{
+ position:absolute;inset:0;display:block;width:100%;height:100%;
+ object-fit:contain;pointer-events:none;user-select:none;
+}
+.butterfly-wing-image{backface-visibility:hidden;transform-style:preserve-3d}
+.butterfly-wing-image.left{
+ clip-path:inset(0 50% 0 0);transform-origin:50% 50%;
+ animation:butterfly-flap-left .48s cubic-bezier(.4,0,.6,1) infinite alternate;
+}
+.butterfly-wing-image.right{
+ clip-path:inset(0 0 0 50%);transform-origin:50% 50%;
+ animation:butterfly-flap-right .48s cubic-bezier(.4,0,.6,1) infinite alternate;
+}
+.butterfly-body-image{z-index:3;clip-path:inset(0 34% 0 34%)}
+@keyframes butterfly-flap-left{
+ from{transform:perspective(650px) rotateY(0deg)}
+ to{transform:perspective(650px) rotateY(-42deg)}
+}
+@keyframes butterfly-flap-right{
+ from{transform:perspective(650px) rotateY(0deg)}
+ to{transform:perspective(650px) rotateY(42deg)}
+}
+
+/* Keep all lettering crisp and completely flat; depth belongs to the surrounding objects only. */
+.top,.top:after{transform:none!important;transform-style:flat!important}
+.hero-copy,.welcome-copy{transform:none!important;transform-style:flat!important}
+.page :is(h1,h2,h3,p,span,a,button,small,strong,time):not(.intro-butterfly){
+ text-shadow:none!important;transform:none!important;
+}
+.welcome-monogram,.footer,.cover-hint{
+ text-shadow:none!important;transform:none!important;
+}
+.js .welcome-copy[data-reveal],
+.js .welcome-copy[data-reveal].is-visible{transform:none!important}
+.map-inline,.map-inline:hover{transform:translateY(-2px)!important}
+
+/* Mobile: place the complete navigation in normal flow instead of clipping its sticky overlap. */
+@media(max-width:640px){
+ .top{
+  position:relative;top:auto;z-index:8;
+  margin:12px 7px 10px;min-height:58px;
+  transform:none!important;transform-style:flat!important;
+ }
+ .top:after{transform:none!important}
+ .hero{padding-top:36px!important}
+ .hero-copy,.welcome-copy{transform:none!important;transform-style:flat!important}
+ .intro-butterfly{width:154px;height:112px}
+}
+@media(prefers-reduced-motion:reduce){
+ .butterfly-wing-image.left,.butterfly-wing-image.right{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -315,17 +373,9 @@ body{background:radial-gradient(ellipse at 7% 18%,#e7ecd9 0,transparent 34%),rad
    <div class="envelope-fold fold-right"></div>
    <div class="envelope-fold fold-bottom"></div>
    <button class="intro-butterfly" id="openSeal" aria-label="Open invitation">
-    <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
-     <defs>
-      <linearGradient id="wingPink" x1="13" y1="17" x2="103" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe2d1"/><stop offset=".48" stop-color="#efb1a8"/><stop offset="1" stop-color="#c97980"/></linearGradient>
-      <linearGradient id="wingShade" x1="20" y1="10" x2="94" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#f8d8c4"/><stop offset="1" stop-color="#b96d72"/></linearGradient>
-     </defs>
-     <path d="M56 54C47 29 22 7 12 24 1 43 24 68 53 65 30 72 21 96 37 103 51 109 57 83 59 63" fill="url(#wingPink)" stroke="#80604d" stroke-width="2"/>
-     <path class="butterfly-wing right" d="M64 54C73 29 98 7 108 24 119 43 96 68 67 65 90 72 99 96 83 103 69 109 63 83 61 63" fill="url(#wingShade)" stroke="#80604d" stroke-width="2"/>
-     <path d="M57 57C43 39 27 26 15 28M56 62C40 60 28 57 19 47M58 69C47 79 42 91 40 99M63 57C77 39 93 26 105 28M64 62C80 60 92 57 101 47M62 69C73 79 78 91 80 99" stroke="#fff2e4" stroke-opacity=".9" stroke-width="1.3" stroke-linecap="round"/>
-     <path d="M60 50v33M59 51l-8-14m10 14 8-14" stroke="#594b3b" stroke-width="2.2" stroke-linecap="round"/>
-     <path d="M13 25c7-6 16-7 24-2M107 25c-7-6-16-7-24-2" stroke="#fff7e9" stroke-opacity=".8" stroke-width="1.3"/>
-    </svg>
+    <img class="butterfly-wing-image left" src="assets/realistic-pink-butterfly.webp" alt="" aria-hidden="true" draggable="false">
+    <img class="butterfly-wing-image right" src="assets/realistic-pink-butterfly.webp" alt="" aria-hidden="true" draggable="false">
+    <img class="butterfly-body-image" src="assets/realistic-pink-butterfly.webp" alt="" aria-hidden="true" draggable="false">
    </button>
   </div>
   <p class="cover-hint" data-ar="اضغط على الفراشة لفتح الدعوة" data-en="Tap the butterfly to open the invitation">اضغط على الفراشة لفتح الدعوة</p>
@@ -418,6 +468,7 @@ const cover=document.getElementById("cover");
 const page=document.getElementById("page");
 let opened=false;
 const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if("scrollRestoration" in history) history.scrollRestoration="manual";
 function openInvitation(){
  if(opened)return;
  opened=true;
@@ -432,6 +483,7 @@ function openInvitation(){
   page.classList.remove("intro-mode","hero-live");
   document.body.style.overflow="auto";
   window.scrollTo({top:0,behavior:"auto"});
+  requestAnimationFrame(()=>window.scrollTo(0,0));
  };
  window.setTimeout(revealActualHero,reducedMotion?0:520);
  window.setTimeout(()=>cover.classList.add("leaving"),reducedMotion?60:1750);
