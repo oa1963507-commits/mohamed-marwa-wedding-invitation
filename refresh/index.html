@@ -323,14 +323,16 @@ body{background:radial-gradient(ellipse at 7% 18%,#e7ecd9 0,transparent 34%),rad
 }
 .butterfly-wing-image{backface-visibility:hidden;transform-style:preserve-3d}
 .butterfly-wing-image.left{
- clip-path:inset(0 50% 0 0);transform-origin:50% 50%;
- animation:butterfly-flap-left .48s cubic-bezier(.4,0,.6,1) infinite alternate;
+ clip-path:inset(0 50% 0 0);transform-origin:100% 50%;
+ animation:butterfly-flap-left .62s cubic-bezier(.4,0,.6,1) infinite alternate;
 }
 .butterfly-wing-image.right{
- clip-path:inset(0 0 0 50%);transform-origin:50% 50%;
- animation:butterfly-flap-right .48s cubic-bezier(.4,0,.6,1) infinite alternate;
+ clip-path:inset(0 0 0 50%);transform-origin:0% 50%;
+ animation:butterfly-flap-right .62s cubic-bezier(.4,0,.6,1) infinite alternate;
 }
-.butterfly-body-image{z-index:3;clip-path:inset(0 34% 0 34%)}
+.butterfly-body-image{z-index:3;clip-path:inset(0 38% 0 38%)}
+.intro-butterfly{display:block;opacity:1;visibility:visible;animation:butterfly-hover 2.8s ease-in-out infinite}
+@keyframes butterfly-hover{0%,100%{translate:0 0}50%{translate:0 -4px}}
 @keyframes butterfly-flap-left{
  from{transform:perspective(650px) rotateY(0deg)}
  to{transform:perspective(650px) rotateY(-42deg)}
@@ -366,7 +368,7 @@ body{background:radial-gradient(ellipse at 7% 18%,#e7ecd9 0,transparent 34%),rad
  .intro-butterfly{width:154px;height:112px}
 }
 @media(prefers-reduced-motion:reduce){
- .butterfly-wing-image.left,.butterfly-wing-image.right{animation:none!important}
+ .butterfly-wing-image.left,.butterfly-wing-image.right,.intro-butterfly{animation:none!important}
 }
 
 </style>
@@ -411,11 +413,33 @@ body{background:radial-gradient(ellipse at 7% 18%,#e7ecd9 0,transparent 34%),rad
     </div>
     <h2 class="hero-title"><span class="name" data-ar="محمد هشام" data-en="Mohamed Hesham">محمد هشام</span><span class="name-ampersand">&amp;</span><span class="name" data-ar="مروة هشام" data-en="Marwa Hesham">مروة هشام</span></h2>
     <p class="hero-title-ar" data-ar="بداية حكاية جديدة" data-en="A Beautiful New Beginning">بداية حكاية جديدة</p>
-    <p class="hero-description" data-ar="يسعدنا أن تكونوا جزءًا من هذا اليوم المميز، وأن تشاركونا فرحة بدايتنا." data-en="We would be delighted to have you with us and share the joy of this beautiful new beginning.">يسعدنا أن تكونوا جزءًا من هذا اليوم المميز، وأن تشاركونا فرحة بدايتنا.</p>
+    <p class="hero-description" data-ar="تكتمل فرحتنا بحضوركم، ويسعدنا أن تشاركونا هذه اللحظة التي نبدأ بها حكايتنا معًا." data-en="Your presence completes our joy, and we would be delighted to share this special moment as we begin our story together.">تكتمل فرحتنا بحضوركم، ويسعدنا أن تشاركونا هذه اللحظة التي نبدأ بها حكايتنا معًا.</p>
    </div>
    <div class="hero-photo" data-tilt="strong">
     <img src="assets/897040482_4527444610905412_3216265235431771690_n.jfif" alt="Mohamed Hesham and Marwa Hesham" fetchpriority="high">
     <span class="photo-caption">Together, forever</span>
+   </div>
+  </section>
+  <section class="section details-section" id="details">
+   <p class="eyebrow" data-ar="تفاصيل المناسبة" data-en="THE EVENT DETAILS">تفاصيل المناسبة</p>
+   <div class="detail-grid" data-reveal="rise">
+    <article class="detail-card" data-tilt="soft">
+     <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg></span>
+     <p class="detail-label" data-ar="التاريخ" data-en="THE DATE">التاريخ</p>
+     <h3 class="detail-value" data-ar="الجمعة، 11 ديسمبر 2026" data-en="Friday · 11 December 2026">الجمعة، 11 ديسمبر 2026</h3>
+    </article>
+    <article class="detail-card" data-tilt="soft">
+     <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+     <p class="detail-label" data-ar="الوقت" data-en="THE TIME">الوقت</p>
+     <h3 class="detail-value" data-ar="من 4:00 إلى 5:00 مساءً" data-en="4:00 – 5:00 PM">من 4:00 إلى 5:00 مساءً</h3>
+    </article>
+    <article class="detail-card" id="location" data-tilt="soft">
+     <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+     <p class="detail-label" data-ar="المكان" data-en="THE VENUE">المكان</p>
+     <h3 class="detail-value" data-ar="مسجد النور" data-en="Al Noor Mosque">مسجد النور</h3>
+     <p class="detail-note" data-ar="العباسية، القاهرة" data-en="Abbasia, Cairo, Egypt">العباسية، القاهرة</p>
+     <a class="map-inline" href="https://maps.app.goo.gl/oQLdwhAtiUuFybvU8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg><span data-ar="عرض الموقع على الخريطة" data-en="View Location on Map">عرض الموقع على الخريطة</span></a>
+    </article>
    </div>
   </section>
   <section class="countdown-panel" aria-label="Wedding countdown" data-reveal="rise">
@@ -440,30 +464,7 @@ body{background:radial-gradient(ellipse at 7% 18%,#e7ecd9 0,transparent 34%),rad
     <p data-ar="نتطلع إلى لقائكم ومشاركتكم لحظةً ستبقى ذكرى جميلة في قلوبنا." data-en="We look forward to seeing you and sharing a moment that will remain a beautiful memory in our hearts.">نتطلع إلى لقائكم ومشاركتكم لحظةً ستبقى ذكرى جميلة في قلوبنا.</p>
    </div>
   </section>
-  <section class="section details-section" id="details">
-   <p class="eyebrow" data-ar="تفاصيل المناسبة" data-en="THE EVENT DETAILS">تفاصيل المناسبة</p>
-   <h2 class="section-heading" data-ar="موعد لقائنا" data-en="The Wedding Details">موعد لقائنا</h2>
-   <p class="section-subtitle" data-ar="ننتظركم بكل حب" data-en="We Can't Wait To See You">ننتظركم بكل حب</p>
-   <div class="detail-grid" data-reveal="rise">
-    <article class="detail-card" data-tilt="soft">
-     <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg></span>
-     <p class="detail-label" data-ar="التاريخ" data-en="THE DATE">التاريخ</p>
-     <h3 class="detail-value" data-ar="الجمعة، 11 ديسمبر 2026" data-en="Friday · 11 December 2026">الجمعة، 11 ديسمبر 2026</h3>
-    </article>
-    <article class="detail-card" data-tilt="soft">
-     <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-     <p class="detail-label" data-ar="الوقت" data-en="THE TIME">الوقت</p>
-     <h3 class="detail-value" data-ar="من 4:00 إلى 5:00 مساءً" data-en="4:00 – 5:00 PM">من 4:00 إلى 5:00 مساءً</h3>
-    </article>
-    <article class="detail-card" id="location" data-tilt="soft">
-     <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
-     <p class="detail-label" data-ar="المكان" data-en="THE VENUE">المكان</p>
-     <h3 class="detail-value" data-ar="مسجد النور" data-en="Al Noor Mosque">مسجد النور</h3>
-     <p class="detail-note" data-ar="العباسية، القاهرة" data-en="Abbasia, Cairo, Egypt">العباسية، القاهرة</p>
-     <a class="map-inline" href="https://maps.app.goo.gl/oQLdwhAtiUuFybvU8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg><span data-ar="عرض الموقع على الخريطة" data-en="View Location on Map">عرض الموقع على الخريطة</span></a>
-    </article>
-   </div>
-  </section>
+  
   <section class="closing" data-reveal="rise">
    <p class="closing-script">With Love</p>
    <p class="closing-ar" data-ar="وجودكم هو أجمل هدية" data-en="Your presence is the greatest gift">وجودكم هو أجمل هدية</p>
