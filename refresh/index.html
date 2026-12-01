@@ -547,6 +547,67 @@ body{background:radial-gradient(ellipse at 7% 18%,#f2e7e9 0,transparent 34%),rad
  .calendar-footer{margin-top:3px}
 }
 
+
+/* === Countdown tiles: flat surfaces and centered contents === */
+.count{perspective:none!important;transform-style:flat!important}
+.count-box,
+.count-box:hover{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:8px;
+ min-height:126px;
+ padding:18px 8px;
+ text-align:center!important;
+ transform:none!important;
+ transform-style:flat!important;
+ translate:none!important;
+ background:linear-gradient(145deg,#7c2b43,#682033)!important;
+ border:1px solid #d9c99488!important;
+ box-shadow:0 5px 14px #25131718,inset 0 1px 0 #ffffff22!important;
+ transition:background .25s ease,border-color .25s ease,box-shadow .25s ease!important;
+}
+.count-box::before{content:none!important;display:none!important;transform:none!important;box-shadow:none!important}
+.count-box .count-value,
+.count-box .count-unit{
+ position:static!important;
+ display:block!important;
+ width:100%;
+ margin:0!important;
+ padding:0;
+ text-align:center!important;
+ transform:none!important;
+ text-shadow:none!important;
+}
+.count-box .count-value{
+ color:#fff9e9;
+ font-size:42px;
+ line-height:1.12;
+}
+.count-box .count-unit{
+ color:#eadfbe;
+ font-size:16px;
+ line-height:1.4;
+}
+@media(hover:hover) and (pointer:fine){
+ .count-box:hover{
+  background:linear-gradient(145deg,#87334b,#70243a)!important;
+  border-color:#e4d5a7!important;
+  box-shadow:0 6px 16px #25131720,inset 0 1px 0 #ffffff28!important;
+ }
+}
+@media(max-width:640px){
+ .count-box,.count-box:hover{
+  min-height:94px;
+  padding:12px 3px;
+  gap:6px;
+  transform:none!important;
+ }
+ .count-box .count-value{font-size:clamp(25px,7vw,34px)}
+ .count-box .count-unit{font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -623,10 +684,10 @@ body{background:radial-gradient(ellipse at 7% 18%,#f2e7e9 0,transparent 34%),rad
    <h2 class="section-heading" data-ar="باقي على لقائنا" data-en="Until We Celebrate Together">باقي على لقائنا</h2>
    <p class="count-label" data-ar="الوقت المتبقي حتى بداية احتفالنا" data-en="Time left until our celebration begins">الوقت المتبقي حتى بداية احتفالنا</p>
    <div class="count">
-    <div class="count-box" data-tilt="soft"><span class="count-value" id="days">00</span><span class="count-unit" data-ar="يوم" data-en="Days">يوم</span></div>
-    <div class="count-box" data-tilt="soft"><span class="count-value" id="hours">00</span><span class="count-unit" data-ar="ساعة" data-en="Hours">ساعة</span></div>
-    <div class="count-box" data-tilt="soft"><span class="count-value" id="minutes">00</span><span class="count-unit" data-ar="دقيقة" data-en="Minutes">دقيقة</span></div>
-    <div class="count-box" data-tilt="soft"><span class="count-value" id="seconds">00</span><span class="count-unit" data-ar="ثانية" data-en="Seconds">ثانية</span></div>
+    <div class="count-box"><span class="count-value" id="days">00</span><span class="count-unit" data-ar="يوم" data-en="Days">يوم</span></div>
+    <div class="count-box"><span class="count-value" id="hours">00</span><span class="count-unit" data-ar="ساعة" data-en="Hours">ساعة</span></div>
+    <div class="count-box"><span class="count-value" id="minutes">00</span><span class="count-unit" data-ar="دقيقة" data-en="Minutes">دقيقة</span></div>
+    <div class="count-box"><span class="count-value" id="seconds">00</span><span class="count-unit" data-ar="ثانية" data-en="Seconds">ثانية</span></div>
    </div>
   </section>
   <section class="section welcome">
