@@ -443,6 +443,110 @@ body{background:radial-gradient(ellipse at 7% 18%,#f2e7e9 0,transparent 34%),rad
 }
 
 
+
+/* === December 2026 calendar replacing the welcome monogram === */
+.welcome-art{
+ min-height:390px;
+ padding:22px 25px 18px;
+}
+.welcome-art svg{opacity:.2}
+.december-calendar{
+ position:relative;z-index:2;
+ width:min(100%,390px);
+ display:flex;flex-direction:column;align-items:stretch;
+ color:#f7f0df;direction:rtl;
+}
+.calendar-heading{
+ display:flex;flex-direction:column;align-items:center;
+ text-align:center;gap:2px;
+}
+.calendar-month-number{
+ color:#e4d8ad;
+ font:italic 52px/.86 var(--serif);
+ letter-spacing:.015em;
+}
+.calendar-month-name{
+ color:#fff4e2;
+ font:700 27px/1.2 var(--arabic);
+}
+.calendar-month-en{
+ color:#e2d2a4;
+ font:500 10px/1.3 var(--serif);
+ letter-spacing:.32em;
+ direction:ltr;
+}
+.calendar-rule{
+ display:flex;align-items:center;gap:9px;
+ margin:10px 0 8px;
+}
+.calendar-rule span{
+ flex:1;height:1px;background:linear-gradient(90deg,transparent,#d9c994bb);
+}
+.calendar-rule span:last-child{background:linear-gradient(90deg,#d9c994bb,transparent)}
+.calendar-rule i{
+ width:7px;height:7px;flex:0 0 7px;
+ background:#d9c994;transform:rotate(45deg);
+}
+.calendar-weekdays,.calendar-days{
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+ direction:rtl;text-align:center;
+}
+.calendar-weekdays{
+ align-items:center;margin-bottom:4px;
+ color:#e8dcb8;
+ font:700 12px/1.4 var(--arabic);
+}
+.calendar-weekdays span{white-space:nowrap}
+.calendar-days{grid-auto-rows:31px;align-items:center}
+.calendar-day{
+ position:relative;display:grid;place-items:center;
+ min-width:0;min-height:29px;
+ color:#f7efdc;
+ font:500 17px/1 var(--serif);
+}
+.calendar-empty{visibility:hidden}
+.calendar-selected{
+ isolation:isolate;
+}
+.calendar-heart,.calendar-number{grid-area:1/1}
+.calendar-heart{
+ color:#e4ce8b;
+ font:400 53px/.78 var(--serif);
+ line-height:.8;
+}
+.calendar-number{
+ position:relative;z-index:1;
+ color:#fff5dc;
+ font:700 16px/1 var(--serif);
+}
+.calendar-footer{
+ display:flex;align-items:center;justify-content:center;
+ gap:12px;margin:5px auto 0;width:68%;
+ color:#d9c994;
+}
+.calendar-footer span{
+ height:1px;flex:1;
+ background:linear-gradient(90deg,transparent,#d9c994aa);
+}
+.calendar-footer span:last-child{background:linear-gradient(90deg,#d9c994aa,transparent)}
+.calendar-footer b{
+ font:400 29px/.8 var(--serif);
+}
+@media(max-width:640px){
+ .welcome-art{min-height:355px;padding:18px 13px 15px}
+ .december-calendar{width:100%;max-width:350px}
+ .calendar-month-number{font-size:46px}
+ .calendar-month-name{font-size:24px}
+ .calendar-month-en{font-size:9px;letter-spacing:.28em}
+ .calendar-rule{margin:8px 0 6px}
+ .calendar-weekdays{font-size:clamp(10px,3vw,12px)}
+ .calendar-days{grid-auto-rows:28px}
+ .calendar-day{min-height:26px;font-size:15px}
+ .calendar-heart{font-size:47px}
+ .calendar-number{font-size:14px}
+ .calendar-footer{margin-top:3px}
+}
+
 </style>
 </head>
 <body>
@@ -528,7 +632,61 @@ body{background:radial-gradient(ellipse at 7% 18%,#f2e7e9 0,transparent 34%),rad
   <section class="section welcome">
    <div class="welcome-art" aria-hidden="true" data-tilt="strong">
     <svg viewBox="0 0 500 320" fill="none"><g stroke="#e7dfbf" stroke-width="1.25" stroke-linecap="round"><path d="M42 300C120 220 150 145 177 22M111 220c-39-3-63-29-67-63 38 0 62 23 67 63Zm25-52c-4-38 14-68 46-84 10 37-7 68-46 84Zm25-67c-35-12-53-42-49-78 35 8 55 39 49 78Zm-45 95c-34 7-63-11-78-42 35-8 65 8 78 42ZM458 300c-78-80-108-155-135-278m-19 198c39-3 63-29 67-63-38 0-62 23-67 63Zm-25-52c4-38-14-68-46-84-10 37 7 68 46 84Zm-25-67c35-12 53-42 49-78-35 8-55 39-49 78Zm45 95c34 7 63-11 78-42-35-8-65 8-78 42Z"/></g></svg>
-    <div class="welcome-monogram">M <span style="color:var(--gold-light)">&amp;</span> M</div>
+    <div class="december-calendar" role="group" aria-label="تقويم ديسمبر 2026">
+     <div class="calendar-heading">
+      <span class="calendar-month-number">12</span>
+      <span class="calendar-month-name" data-ar="ديسمبر" data-en="December">ديسمبر</span>
+      <span class="calendar-month-en" data-ar="ديسمبر · ٢٠٢٦" data-en="DECEMBER · 2026">DECEMBER · 2026</span>
+     </div>
+     <div class="calendar-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+     <div class="calendar-weekdays" aria-hidden="true">
+      <span data-ar="السبت" data-en="Sat">السبت</span>
+      <span data-ar="الأحد" data-en="Sun">الأحد</span>
+      <span data-ar="الاثنين" data-en="Mon">الاثنين</span>
+      <span data-ar="الثلاثاء" data-en="Tue">الثلاثاء</span>
+      <span data-ar="الأربعاء" data-en="Wed">الأربعاء</span>
+      <span data-ar="الخميس" data-en="Thu">الخميس</span>
+      <span data-ar="الجمعة" data-en="Fri">الجمعة</span>
+     </div>
+     <div class="calendar-days" aria-label="أيام ديسمبر 2026">
+      <span class="calendar-day calendar-empty" aria-hidden="true"></span>
+      <span class="calendar-day calendar-empty" aria-hidden="true"></span>
+      <span class="calendar-day calendar-empty" aria-hidden="true"></span>
+      <span class="calendar-day">1</span>
+      <span class="calendar-day">2</span>
+      <span class="calendar-day">3</span>
+      <span class="calendar-day">4</span>
+      <span class="calendar-day">5</span>
+      <span class="calendar-day">6</span>
+      <span class="calendar-day">7</span>
+      <span class="calendar-day">8</span>
+      <span class="calendar-day">9</span>
+      <span class="calendar-day">10</span>
+      <span class="calendar-day calendar-selected" role="img" aria-label="Friday, 11 December 2026"><span class="calendar-heart" aria-hidden="true">♡</span><span class="calendar-number">11</span></span>
+      <span class="calendar-day">12</span>
+      <span class="calendar-day">13</span>
+      <span class="calendar-day">14</span>
+      <span class="calendar-day">15</span>
+      <span class="calendar-day">16</span>
+      <span class="calendar-day">17</span>
+      <span class="calendar-day">18</span>
+      <span class="calendar-day">19</span>
+      <span class="calendar-day">20</span>
+      <span class="calendar-day">21</span>
+      <span class="calendar-day">22</span>
+      <span class="calendar-day">23</span>
+      <span class="calendar-day">24</span>
+      <span class="calendar-day">25</span>
+      <span class="calendar-day">26</span>
+      <span class="calendar-day">27</span>
+      <span class="calendar-day">28</span>
+      <span class="calendar-day">29</span>
+      <span class="calendar-day">30</span>
+      <span class="calendar-day">31</span>
+      <span class="calendar-day calendar-empty" aria-hidden="true"></span>
+     </div>
+     <div class="calendar-footer" aria-hidden="true"><span></span><b>♡</b><span></span></div>
+    </div>
    </div>
    <div class="welcome-copy" data-reveal="rise">
     <p class="eyebrow" data-ar="بكل حب، ننتظركم" data-en="WITH LOVE, WE LOOK FORWARD TO SEEING YOU">بكل حب، ننتظركم</p>
