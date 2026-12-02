@@ -965,9 +965,41 @@ function setCountdownValue(id,value,animate){
 }
 syncMusicControl();
 
+/* Clock ticks share the existing sound control and only play while countdown tiles are visible. */
+let lastClockSecond=null;
+const clockTiles=document.querySelector(".countdown-panel .count");
+const clockPanel=document.querySelector(".countdown-panel");
+function clockInView(){
+ if(!opened||document.hidden||!document.body.classList.contains("invitation-open")||!clockTiles||!clockPanel)return false;
+ const style=getComputedStyle(clockPanel);
+ if(style.visibility!=="visible"||Number(style.opacity)<.8)return false;
+ const r=clockTiles.getBoundingClientRect();
+ const overlap=Math.max(0,Math.min(r.bottom,window.innerHeight)-Math.max(r.top,0));
+ return r.width>0&&r.height>0&&overlap>=r.height*.5&&r.right>0&&r.left<window.innerWidth;
+}
+function playClockTick(secondsLeft,animate){
+ const changed=lastClockSecond!==null&&lastClockSecond!==secondsLeft;
+ lastClockSecond=secondsLeft;
+ if(!changed||!animate||secondsLeft<=0||!musicWanted||!musicCtx||musicCtx.state!=="running"||!clockInView())return;
+ try{
+  const t=musicCtx.currentTime+.004,duration=.065;
+  const length=Math.ceil(musicCtx.sampleRate*duration);
+  const buffer=musicCtx.createBuffer(1,length,musicCtx.sampleRate);
+  const samples=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)samples[i]=(Math.random()*2-1)*Math.exp(-i/(musicCtx.sampleRate*.009));
+  const source=musicCtx.createBufferSource(),filter=musicCtx.createBiquadFilter(),gain=musicCtx.createGain();
+  source.buffer=buffer;filter.type="bandpass";filter.frequency.value=secondsLeft%2===0?1950:1550;filter.Q.value=.85;
+  gain.gain.setValueAtTime(.11,t);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  source.connect(filter);filter.connect(gain);gain.connect(musicBus);
+  source.onended=()=>{source.disconnect();filter.disconnect();gain.disconnect();};
+  source.start(t);
+ }catch(e){/* Sound must never interrupt countdown rendering. */}
+}
+
 const target=new Date("2026-12-11T16:00:00+02:00").getTime();
 function updateCountdown(animate=true){
  let remaining=Math.max(0,target-Date.now());
+ playClockTick(Math.floor(remaining/1000),animate);
  const days=Math.floor(remaining/86400000);remaining%=86400000;
  const hours=Math.floor(remaining/3600000);remaining%=3600000;
  const minutes=Math.floor(remaining/60000);remaining%=60000;
