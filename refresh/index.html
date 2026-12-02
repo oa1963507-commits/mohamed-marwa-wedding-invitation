@@ -799,6 +799,52 @@ body.invitation-open .phase2-seen .phase2-botanical path,body.invitation-open .p
 }
 @media(prefers-reduced-motion:reduce){.luxury-dust>i{opacity:.55;animation:none!important}}
 
+
+/* === Royal Burgundy | Phase 3: story motion === */
+/* Only the heart beats; the date remains completely stationary. */
+.calendar-selected .calendar-heart{display:grid;place-items:center;width:min(44px,100%);height:38px;position:relative;line-height:1;pointer-events:none}
+.welcome-art .calendar-heart svg{display:block;position:static;inset:auto;width:100%;height:100%;overflow:visible;opacity:1;filter:none;transform:none;translate:none}
+.phase3-heart-shape{fill:none;stroke:#f4d48b;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px #e8c46c99);transform-origin:50% 50%;transform-box:fill-box}
+.js .calendar-selected:not(.phase3-seen) .phase3-heart-shape{stroke-dashoffset:1}
+body.invitation-open .calendar-selected.phase3-seen .phase3-heart-shape{animation:phase3-heart-draw 1.25s ease-out both,phase3-heartbeat 1.65s 1.35s ease-in-out infinite;animation-play-state:running,paused}
+body.invitation-open .calendar-selected.phase3-active .phase3-heart-shape{animation-play-state:running,running}
+@keyframes phase3-heart-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes phase3-heartbeat{0%,45%,100%{transform:scale(1);filter:drop-shadow(0 0 2px #e8c46c99)}13%{transform:scale(1.1);filter:drop-shadow(0 0 5px #ffe6a6cc)}25%{transform:scale(1)}34%{transform:scale(1.065);filter:drop-shadow(0 0 4px #ffe6a6bb)}}
+/* A continuous gold line traces the existing portrait frame, without altering the image. */
+.hero-photo>.phase3-photo-frame{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none;overflow:visible;transform:translateZ(19px)}
+.phase3-photo-frame rect{fill:none;stroke:#c6a25c;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1.5px #fce2a2)}
+.js .hero-photo:not(.phase3-seen) .phase3-photo-frame rect{stroke-dashoffset:1}
+body.invitation-open .hero-photo.phase3-seen .phase3-photo-frame rect{animation:phase3-frame-draw 2s cubic-bezier(.25,.75,.25,1) both}
+@keyframes phase3-frame-draw{0%{stroke-dashoffset:1;stroke:#9e7b3b}65%{stroke:#e1bd70}100%{stroke-dashoffset:0;stroke:#c6a25c}}
+/* Small gold inter-section flourishes make each reveal visually distinct. */
+.phase3-divider{position:absolute;top:8px;left:50%;width:min(48%,250px);height:17px;pointer-events:none;z-index:2;overflow:visible;transform:translateX(-50%);color:#b69b62}
+.countdown-panel>.phase3-divider,.closing>.phase3-divider{top:17px;color:#e2c78a}
+.phase3-divider path{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.phase3-divider polygon{fill:currentColor;opacity:1;transform-origin:center;transform-box:fill-box}
+.js .phase3-chapter:not(.phase3-seen)>.phase3-divider path{stroke-dashoffset:1}
+.js .phase3-chapter:not(.phase3-seen)>.phase3-divider polygon{opacity:0}
+body.invitation-open .phase3-chapter.phase3-seen>.phase3-divider path{animation:phase3-chapter-line 1.1s ease-out both}
+body.invitation-open .phase3-chapter.phase3-seen>.phase3-divider polygon{animation:phase3-chapter-gem .65s .25s ease-out both}
+@keyframes phase3-chapter-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes phase3-chapter-gem{from{opacity:0;transform:scale(.5) rotate(-35deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+/* Keep the existing 3D containers and flat typography; refine only entry timing. */
+.js .detail-grid[data-reveal],.js .countdown-panel[data-reveal],.js .closing[data-reveal]{transition:opacity 1s ease,transform 1.1s cubic-bezier(.18,.75,.22,1),filter .85s ease}
+.js .detail-grid[data-reveal]:not(.is-visible)>.detail-card{opacity:0;translate:0 25px}
+.js .detail-grid[data-reveal]>.detail-card{transition:opacity .7s ease,translate .85s cubic-bezier(.18,.75,.22,1),transform .45s cubic-bezier(.2,.75,.2,1),box-shadow .45s}
+.js .detail-grid[data-reveal].is-visible>.detail-card{opacity:1;translate:0 0}
+.js .detail-grid[data-reveal].is-visible>.detail-card:nth-child(2){transition-delay:.13s,.13s,0s,0s}
+.js .detail-grid[data-reveal].is-visible>.detail-card:nth-child(3){transition-delay:.26s,.26s,0s,0s}
+@media(max-width:640px){
+ .calendar-selected .calendar-heart{width:min(38px,100%);height:34px}
+ .phase3-photo-frame rect{stroke-width:2}
+ .phase3-divider{width:48%;height:13px}
+ .countdown-panel>.phase3-divider,.closing>.phase3-divider{top:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .phase3-heart-shape,.phase3-photo-frame rect,.phase3-divider path,.phase3-divider polygon{animation:none!important;stroke-dashoffset:0!important;opacity:1!important;transform:none!important}
+ .js .detail-grid[data-reveal]>.detail-card{opacity:1!important;translate:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -859,12 +905,14 @@ body.invitation-open .phase2-seen .phase2-botanical path,body.invitation-open .p
     <p class="hero-description" data-ar="تكتمل فرحتنا بحضوركم، ويسعدنا أن تشاركونا هذه اللحظة التي نبدأ بها حكايتنا معًا." data-en="Your presence completes our joy, and we would be delighted to share this special moment as we begin our story together.">تكتمل فرحتنا بحضوركم، ويسعدنا أن تشاركونا هذه اللحظة التي نبدأ بها حكايتنا معًا.</p>
    </div>
    <div class="hero-photo phase2-watch" data-tilt="strong">
+    <svg class="phase3-photo-frame" viewBox="0 0 400 540" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect pathLength="1" x="5" y="5" width="390" height="530" rx="20"/></svg>
     <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-1s"></div>
     <img src="assets/897040482_4527444610905412_3216265235431771690_n.jfif" alt="Mohamed Hesham and Marwa Hesham" fetchpriority="high">
     <span class="photo-caption">Together, forever</span>
    </div>
   </section>
-  <section class="section details-section" id="details">
+  <section class="section details-section phase3-chapter" id="details">
+   <svg class="phase3-divider" viewBox="0 0 240 16" aria-hidden="true" focusable="false"><path pathLength="1" d="M110 8H4"/><path pathLength="1" d="M130 8H236"/><polygon points="120,2 126,8 120,14 114,8"/></svg>
    <p class="eyebrow" data-ar="تفاصيل المناسبة" data-en="THE EVENT DETAILS">تفاصيل المناسبة</p>
    <div class="detail-grid" data-reveal="rise">
     <article class="detail-card phase2-watch" data-tilt="soft">
@@ -889,7 +937,8 @@ body.invitation-open .phase2-seen .phase2-botanical path,body.invitation-open .p
     </article>
    </div>
   </section>
-  <section class="countdown-panel phase2-watch" aria-label="Wedding countdown" data-reveal="rise">
+  <section class="countdown-panel phase2-watch phase3-chapter" aria-label="Wedding countdown" data-reveal="rise">
+   <svg class="phase3-divider" viewBox="0 0 240 16" aria-hidden="true" focusable="false"><path pathLength="1" d="M110 8H4"/><path pathLength="1" d="M130 8H236"/><polygon points="120,2 126,8 120,14 114,8"/></svg>
    <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-2s"></div>
    <div class="luxury-dust" aria-hidden="true"><i style="--dust-x:5%;--dust-y:17%;--dust-size:2px;--dust-duration:8s;--dust-delay:-3s;--dust-drift:4px"></i><i style="--dust-x:10%;--dust-y:39%;--dust-size:3px;--dust-duration:11s;--dust-delay:-6s;--dust-drift:-5px"></i><i style="--dust-x:6%;--dust-y:75%;--dust-size:2px;--dust-duration:10s;--dust-delay:-1s;--dust-drift:3px"></i><i style="--dust-x:95%;--dust-y:23%;--dust-size:3px;--dust-duration:12s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:91%;--dust-y:57%;--dust-size:2px;--dust-duration:9s;--dust-delay:-5s;--dust-drift:4px"></i><i style="--dust-x:96%;--dust-y:82%;--dust-size:2px;--dust-duration:13s;--dust-delay:-9s;--dust-drift:-3px"></i><i style="--dust-x:18%;--dust-y:9%;--dust-size:2px;--dust-duration:12s;--dust-delay:-4s;--dust-drift:4px"></i><i style="--dust-x:83%;--dust-y:91%;--dust-size:3px;--dust-duration:11s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:30%;--dust-y:5%;--dust-size:2px;--dust-duration:13s;--dust-delay:-8s;--dust-drift:3px"></i><i style="--dust-x:72%;--dust-y:94%;--dust-size:2px;--dust-duration:9s;--dust-delay:-2s;--dust-drift:-3px"></i></div>
    <p class="eyebrow" data-ar="نعدّ الأيام حتى نلتقي" data-en="COUNTING THE DAYS UNTIL WE MEET">نعدّ الأيام حتى نلتقي</p>
@@ -902,7 +951,8 @@ body.invitation-open .phase2-seen .phase2-botanical path,body.invitation-open .p
     <div class="count-box"><span class="count-value" id="seconds">00</span><span class="count-unit" data-ar="ثانية" data-en="Seconds">ثانية</span></div>
    </div>
   </section>
-  <section class="section welcome">
+  <section class="section welcome phase3-chapter">
+   <svg class="phase3-divider" viewBox="0 0 240 16" aria-hidden="true" focusable="false"><path pathLength="1" d="M110 8H4"/><path pathLength="1" d="M130 8H236"/><polygon points="120,2 126,8 120,14 114,8"/></svg>
    <div class="welcome-art phase2-watch" aria-hidden="true" data-tilt="strong">
     <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-4s"></div>
    <div class="luxury-dust" aria-hidden="true"><i style="--dust-x:5%;--dust-y:17%;--dust-size:2px;--dust-duration:8s;--dust-delay:-3s;--dust-drift:4px"></i><i style="--dust-x:10%;--dust-y:39%;--dust-size:3px;--dust-duration:11s;--dust-delay:-6s;--dust-drift:-5px"></i><i style="--dust-x:6%;--dust-y:75%;--dust-size:2px;--dust-duration:10s;--dust-delay:-1s;--dust-drift:3px"></i><i style="--dust-x:95%;--dust-y:23%;--dust-size:3px;--dust-duration:12s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:91%;--dust-y:57%;--dust-size:2px;--dust-duration:9s;--dust-delay:-5s;--dust-drift:4px"></i><i style="--dust-x:96%;--dust-y:82%;--dust-size:2px;--dust-duration:13s;--dust-delay:-9s;--dust-drift:-3px"></i><i style="--dust-x:18%;--dust-y:9%;--dust-size:2px;--dust-duration:12s;--dust-delay:-4s;--dust-drift:4px"></i><i style="--dust-x:83%;--dust-y:91%;--dust-size:3px;--dust-duration:11s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:30%;--dust-y:5%;--dust-size:2px;--dust-duration:13s;--dust-delay:-8s;--dust-drift:3px"></i><i style="--dust-x:72%;--dust-y:94%;--dust-size:2px;--dust-duration:9s;--dust-delay:-2s;--dust-drift:-3px"></i></div>
@@ -937,7 +987,7 @@ body.invitation-open .phase2-seen .phase2-botanical path,body.invitation-open .p
       <span class="calendar-day">8</span>
       <span class="calendar-day">9</span>
       <span class="calendar-day">10</span>
-      <span class="calendar-day calendar-selected" role="img" aria-label="Friday, 11 December 2026"><span class="calendar-heart" aria-hidden="true">♡</span><span class="calendar-number">11</span></span>
+      <span class="calendar-day calendar-selected" role="img" aria-label="Friday, 11 December 2026"><span class="calendar-heart" aria-hidden="true"><svg viewBox="0 0 48 42" focusable="false"><path class="phase3-heart-shape" pathLength="1" d="M24 37C20 33 3 22 3 12C3 2 17 0 24 10C31 0 45 2 45 12C45 22 28 33 24 37Z"/></svg></span><span class="calendar-number">11</span></span>
       <span class="calendar-day">12</span>
       <span class="calendar-day">13</span>
       <span class="calendar-day">14</span>
@@ -970,7 +1020,8 @@ body.invitation-open .phase2-seen .phase2-botanical path,body.invitation-open .p
    </div>
   </section>
   
-  <section class="closing phase2-watch" data-reveal="rise">
+  <section class="closing phase2-watch phase3-chapter" data-reveal="rise">
+   <svg class="phase3-divider" viewBox="0 0 240 16" aria-hidden="true" focusable="false"><path pathLength="1" d="M110 8H4"/><path pathLength="1" d="M130 8H236"/><polygon points="120,2 126,8 120,14 114,8"/></svg>
    <svg class="phase2-botanical" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 112Q29 68 109 9"/><path pathLength="1" d="M25 86Q7 83 9 63Q29 64 25 86M41 68Q30 46 49 35Q60 53 41 68"/><path pathLength="1" d="M48 59Q69 62 83 42Q62 37 48 59M69 37Q60 17 80 7Q87 22 69 37"/><path pathLength="1" d="M16 98Q36 105 53 87Q32 78 16 98M88 23Q107 26 116 10Q102 8 88 23"/></svg>
    <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-6s"></div>
    <div class="luxury-dust" aria-hidden="true"><i style="--dust-x:5%;--dust-y:17%;--dust-size:2px;--dust-duration:8s;--dust-delay:-3s;--dust-drift:4px"></i><i style="--dust-x:10%;--dust-y:39%;--dust-size:3px;--dust-duration:11s;--dust-delay:-6s;--dust-drift:-5px"></i><i style="--dust-x:6%;--dust-y:75%;--dust-size:2px;--dust-duration:10s;--dust-delay:-1s;--dust-drift:3px"></i><i style="--dust-x:95%;--dust-y:23%;--dust-size:3px;--dust-duration:12s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:91%;--dust-y:57%;--dust-size:2px;--dust-duration:9s;--dust-delay:-5s;--dust-drift:4px"></i><i style="--dust-x:96%;--dust-y:82%;--dust-size:2px;--dust-duration:13s;--dust-delay:-9s;--dust-drift:-3px"></i><i style="--dust-x:18%;--dust-y:9%;--dust-size:2px;--dust-duration:12s;--dust-delay:-4s;--dust-drift:4px"></i><i style="--dust-x:83%;--dust-y:91%;--dust-size:3px;--dust-duration:11s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:30%;--dust-y:5%;--dust-size:2px;--dust-duration:13s;--dust-delay:-8s;--dust-drift:3px"></i><i style="--dust-x:72%;--dust-y:94%;--dust-size:2px;--dust-duration:9s;--dust-delay:-2s;--dust-drift:-3px"></i></div>
@@ -1004,6 +1055,7 @@ function openInvitation(){
   page.classList.remove("intro-mode","hero-live");
   document.body.style.overflow="auto";
   document.body.classList.add("invitation-open");
+  initStoryMotion();
   requestExperienceFrame();
   window.scrollTo({top:0,behavior:"auto"});
   requestAnimationFrame(()=>window.scrollTo(0,0));
@@ -1255,6 +1307,37 @@ if(!reducedMotion){
  if("ResizeObserver" in window&&phase2Hero)new ResizeObserver(sizePhase2Petals).observe(phase2Hero);
  window.addEventListener("resize",sizePhase2Petals,{passive:true});
  sizePhase2Petals();
+}
+
+
+/* Start story-motion observation after the envelope is fully open. */
+let phase3Observer=null;
+function initStoryMotion(){
+ const photo=document.querySelector(".hero-photo");
+ const frame=photo&&photo.querySelector(".phase3-photo-frame");
+ function fitPortraitFrame(){
+  if(!frame||!photo)return;
+  const w=photo.clientWidth,h=photo.clientHeight;
+  if(w<20||h<20)return;
+  const inset=window.innerWidth<=640?4:6,rect=frame.querySelector("rect");
+  frame.setAttribute("viewBox","0 0 "+w+" "+h);
+  rect.setAttribute("x",inset);rect.setAttribute("y",inset);
+  rect.setAttribute("width",w-2*inset);rect.setAttribute("height",h-2*inset);
+  rect.setAttribute("rx",window.innerWidth<=640?18:23);
+ }
+ fitPortraitFrame();
+ if(frame&&"ResizeObserver" in window)new ResizeObserver(fitPortraitFrame).observe(photo);
+ window.addEventListener("resize",fitPortraitFrame,{passive:true});
+ const targets=document.querySelectorAll(".calendar-selected,.hero-photo,.phase3-chapter");
+ if(reducedMotion||!("IntersectionObserver" in window)){
+  targets.forEach(el=>el.classList.add("phase3-seen","phase3-active"));return;
+ }
+ phase3Observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  const visible=entry.isIntersecting&&entry.intersectionRect.height>=Math.min(24,entry.boundingClientRect.height*.25);
+  entry.target.classList.toggle("phase3-active",visible);
+  if(visible)entry.target.classList.add("phase3-seen");
+ }),{threshold:[0,.05,.25]});
+ targets.forEach(el=>phase3Observer.observe(el));
 }
 
 const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
