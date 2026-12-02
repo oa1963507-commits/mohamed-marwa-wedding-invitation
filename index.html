@@ -608,6 +608,44 @@ body{background:radial-gradient(ellipse at 7% 18%,#f2e7e9 0,transparent 34%),rad
  .count-box .count-unit{font-size:12px}
 }
 
+
+/* === Approved experience enhancements: sound, scroll, countdown, finale === */
+.invite-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:29;pointer-events:none;background:#4e13221a;opacity:0;visibility:hidden;transition:opacity .35s}
+.invite-progress-fill{display:block;width:100%;height:100%;background:linear-gradient(90deg,#b69b62,#f3dfaa,#c9a96b);transform:scaleX(0);transform-origin:left center}
+html[dir="rtl"] .invite-progress-fill{transform-origin:right center}
+.music-control{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:18px;z-index:30;display:flex;align-items:center;justify-content:center;gap:8px;min-width:48px;min-height:48px;padding:8px 15px;border:1px solid #c9a96b;border-radius:999px;background:#4e1322f5;color:#fff5df;box-shadow:0 5px 20px #4e13222b;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .35s;direction:ltr}
+html[dir="rtl"] .music-control{right:auto;left:18px;direction:rtl}
+.music-control svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.music-control .sound-on{display:none}
+.music-control[aria-pressed="true"] .sound-on{display:block}
+.music-control[aria-pressed="true"] .sound-off{display:none}
+.music-control-label{font:500 14px/1.2 var(--serif)}
+html[lang="ar"] .music-control-label{font-family:var(--arabic);font-size:15px}
+.music-control:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
+body.invitation-open .invite-progress,body.invitation-open .music-control:not([hidden]){opacity:1;visibility:visible}
+.music-control[hidden]{display:none}
+html{scroll-padding-top:96px}
+.hero:before,.hero:after{translate:0 var(--hero-parallax,0px)}
+.welcome-art>svg{translate:0 var(--calendar-parallax,0px)}
+.count-box .count-value{font-variant-numeric:tabular-nums}
+.closing{padding-bottom:clamp(70px,8vw,105px);background:radial-gradient(ellipse at 50% 26%,#7a2c42 0%,#4e1322 68%)}
+.closing-golden-light{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 30%,#dfc17b26,transparent 60%),linear-gradient(110deg,transparent 25%,#f3d99d12 50%,transparent 75%);background-size:100% 100%,230% 100%;background-position:center,100% center;opacity:.7}
+.closing.is-visible .closing-golden-light{animation:finale-light 2.8s ease-out both}
+@keyframes finale-light{from{background-position:center,100% center;opacity:.25}to{background-position:center,0% center;opacity:.7}}
+.closing .closing-script,.closing .closing-ar,.closing .closing-signature,.closing .closing-rule{position:relative;z-index:1;transform:none!important;text-shadow:none!important}
+.closing .closing-rule{display:flex;align-items:center;justify-content:center;gap:12px;width:min(200px,65%);margin:25px auto 15px;color:#d9c994}
+.closing-rule::before,.closing-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d9c994)}
+.closing-rule::after{background:linear-gradient(90deg,#d9c994,transparent)}
+.closing-rule svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3}
+.closing .closing-signature{margin:0;padding:0 0 5px;color:#f4e6bd;font:italic 500 clamp(30px,5vw,55px)/1.3 var(--serif);letter-spacing:0;direction:ltr}
+.closing-signature span{color:#d9c994}
+.closing .closing-signature-caption{position:relative;z-index:1;margin:5px 0 0;color:#dfd0ab;font:400 13px/1.5 var(--serif);letter-spacing:.18em;direction:ltr}
+.closing.is-visible .closing-signature{animation:signature-in 1.15s .3s ease-out both}
+.closing.is-visible .closing-rule{animation:signature-in .9s .1s ease-out both}
+@keyframes signature-in{from{opacity:0;clip-path:inset(0 50% 0 50%)}to{opacity:1;clip-path:inset(0)}}
+@media(max-width:640px){html{scroll-padding-top:18px}.music-control{min-height:46px;bottom:calc(13px + env(safe-area-inset-bottom,0px));right:12px;padding:8px 12px}html[dir="rtl"] .music-control{left:12px;right:auto}.closing{padding-bottom:86px}}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.welcome-art>svg{translate:none!important}.closing .closing-signature,.closing .closing-rule,.closing-golden-light{animation:none!important}.music-control,.invite-progress{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -628,6 +666,12 @@ body{background:radial-gradient(ellipse at 7% 18%,#f2e7e9 0,transparent 34%),rad
   <p class="cover-hint" data-ar="اضغط على الفراشة لفتح الدعوة" data-en="Tap the butterfly to open the invitation">اضغط على الفراشة لفتح الدعوة</p>
  </div>
 </section>
+<div class="invite-progress" aria-hidden="true"><span class="invite-progress-fill" id="inviteProgress"></span></div>
+<button type="button" class="music-control" id="musicControl" aria-label="تشغيل الموسيقى" aria-pressed="false" hidden>
+ <svg class="sound-on" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+ <svg class="sound-off" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></svg>
+ <span class="music-control-label" id="musicLabel">الموسيقى</span>
+</button>
 <main class="page" id="page">
  <div class="shell">
   <header class="top" data-tilt="soft">
@@ -757,10 +801,13 @@ body{background:radial-gradient(ellipse at 7% 18%,#f2e7e9 0,transparent 34%),rad
   </section>
   
   <section class="closing" data-reveal="rise">
+   <div class="closing-golden-light" aria-hidden="true"></div>
    <p class="closing-script">With Love</p>
    <p class="closing-ar" data-ar="وجودكم هو أجمل هدية" data-en="Your presence is the greatest gift">وجودكم هو أجمل هدية</p>
+   <div class="closing-rule" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20S2 14 2 7.8C2 2 9 1.5 12 7c3-5.5 10-5 10 .8C22 14 12 20 12 20Z"/></svg></div>
+   <footer class="footer closing-signature">Mohamed <span>&amp;</span> Marwa</footer>
+   <p class="closing-signature-caption">11 · 12 · 2026</p>
   </section>
-  <footer class="footer">MOHAMED &amp; MARWA</footer>
  </div>
 </main>
 <script>
@@ -774,6 +821,7 @@ function openInvitation(){
  opened=true;
  document.body.style.overflow="hidden";
  cover.classList.add("opening");
+ startInvitationMusic(reducedMotion?0.12:2.9);
  const revealActualHero=()=>{
   page.classList.add("visible","intro-mode");
   requestAnimationFrame(()=>requestAnimationFrame(()=>page.classList.add("hero-live")));
@@ -782,6 +830,8 @@ function openInvitation(){
   cover.style.display="none";
   page.classList.remove("intro-mode","hero-live");
   document.body.style.overflow="auto";
+  document.body.classList.add("invitation-open");
+  requestExperienceFrame();
   window.scrollTo({top:0,behavior:"auto"});
   requestAnimationFrame(()=>window.scrollTo(0,0));
  };
@@ -797,23 +847,139 @@ document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-ar][data-en]").forEach(element=>element.textContent=element.dataset[lang]);
  document.querySelectorAll("[data-lang]").forEach(item=>item.classList.toggle("active",item===button));
- updateCountdown();
+ updateCountdown(false);
+ syncMusicControl();
+ requestExperienceFrame();
 }));
+
+/* Original instrumental score: synthesized locally, no downloads or third-party services. */
+const musicControl=document.getElementById("musicControl");
+const musicLabel=document.getElementById("musicLabel");
+const AudioEngine=window.AudioContext||window.webkitAudioContext;
+let musicCtx=null,musicBus=null,musicWanted=false,musicTimer=null,musicStep=0,nextMusicNote=0,musicEpoch=0,musicStartAt=0;
+const noteAnimations=new WeakMap();
+const score=[
+ [48,55,60,64,67,64,60,55],[45,52,57,60,64,60,57,52],
+ [41,48,53,57,60,57,53,48],[43,50,55,59,62,59,55,50],
+ [48,55,60,64,69,67,64,60],[45,52,57,60,67,64,60,57],
+ [41,48,53,57,64,60,57,53],[43,50,55,62,59,55,50,55]
+];
+const melody=[72,null,76,null,79,null,76,null,69,null,72,null,76,null,72,null,65,null,69,null,72,null,69,null,67,null,71,null,74,null,71,null,72,null,76,null,81,null,79,null,69,null,72,null,79,null,76,null,65,null,69,null,76,null,72,null,67,null,74,null,71,null,67,null];
+const beat=.52;
+function syncMusicControl(){
+ if(!musicControl)return;
+ musicControl.setAttribute("aria-pressed",String(musicWanted));
+ musicControl.setAttribute("aria-label",lang==="ar"?(musicWanted?"إيقاف الموسيقى":"تشغيل الموسيقى"):(musicWanted?"Pause music":"Play music"));
+ musicLabel.textContent=lang==="ar"?(musicWanted?"إيقاف الموسيقى":"تشغيل الموسيقى"):(musicWanted?"Pause music":"Play music");
+}
+function softNote(midi,time,volume,duration){
+ const tone=musicCtx.createGain();
+ tone.gain.setValueAtTime(0.0001,time);
+ tone.gain.exponentialRampToValueAtTime(volume,time+.024);
+ tone.gain.exponentialRampToValueAtTime(volume*.18,time+duration*.34);
+ tone.gain.exponentialRampToValueAtTime(.0001,time+duration);
+ tone.connect(musicBus);
+ const freq=440*Math.pow(2,(midi-69)/12);
+ [1,2,3].forEach((harmonic,i)=>{
+  const osc=musicCtx.createOscillator(),level=musicCtx.createGain();
+  osc.type="sine";osc.frequency.value=freq*harmonic;level.gain.value=[1,.13,.035][i];
+  osc.connect(level);level.connect(tone);osc.start(time);osc.stop(time+duration+.03);
+  if(i===0)osc.onended=()=>{tone.disconnect();};
+ });
+}
+function queueMusic(){
+ if(!musicWanted||!musicCtx||musicCtx.state!=="running"||document.hidden)return;
+ if(nextMusicNote<musicCtx.currentTime-.2)nextMusicNote=musicCtx.currentTime+.05;
+ while(nextMusicNote<musicCtx.currentTime+.18){
+  const pos=musicStep%64,bar=Math.floor(pos/8),slot=pos%8;
+  softNote(score[bar][slot],nextMusicNote,slot===0?.075:.039,slot===0?2.2:1.55);
+  if(melody[pos]!=null)softNote(melody[pos],nextMusicNote,.028,1.8);
+  if(slot===0)softNote(score[bar][0]+12,nextMusicNote,.024,2.8);
+  nextMusicNote+=beat;musicStep++;
+ }
+}
+function stopInvitationMusic(){
+ musicWanted=false;musicEpoch++;clearInterval(musicTimer);musicTimer=null;
+ if(musicCtx&&musicBus){const now=musicCtx.currentTime;musicBus.gain.cancelScheduledValues(now);musicBus.gain.setTargetAtTime(.0001,now,.06);}
+ syncMusicControl();
+}
+function startInvitationMusic(delay=0){
+ if(!AudioEngine)return;
+ musicControl.hidden=false;
+ try{
+  if(!musicCtx){musicCtx=new AudioEngine();musicBus=musicCtx.createGain();musicBus.gain.value=.0001;musicBus.connect(musicCtx.destination);}
+  musicWanted=true;const epoch=++musicEpoch;syncMusicControl();
+  const resume=musicCtx.resume();
+  Promise.resolve(resume).then(()=>{
+   if(epoch!==musicEpoch||!musicWanted)return;
+   if(musicCtx.state!=="running"){stopInvitationMusic();return;}
+   const now=musicCtx.currentTime;musicStartAt=now+delay;
+   musicBus.gain.cancelScheduledValues(now);musicBus.gain.setValueAtTime(.0001,now);musicBus.gain.setValueAtTime(.0001,musicStartAt);musicBus.gain.linearRampToValueAtTime(.48,musicStartAt+1.25);
+   nextMusicNote=musicStartAt+.025;musicStep=0;
+   clearInterval(musicTimer);musicTimer=setInterval(queueMusic,80);queueMusic();
+  }).catch(()=>{if(epoch===musicEpoch)stopInvitationMusic();});
+ }catch(e){stopInvitationMusic();}
+}
+musicControl.addEventListener("click",()=>{if(musicWanted)stopInvitationMusic();else startInvitationMusic();});
+document.addEventListener("visibilitychange",()=>{
+ if(!musicCtx||!musicWanted)return;
+ if(document.hidden){clearInterval(musicTimer);musicTimer=null;musicCtx.suspend().catch(()=>{});}
+ else {const epoch=musicEpoch;musicCtx.resume().then(()=>{if(musicWanted&&musicEpoch===epoch){nextMusicNote=musicCtx.currentTime+.08;clearInterval(musicTimer);musicTimer=setInterval(queueMusic,80);queueMusic();}}).catch(()=>stopInvitationMusic());}
+});
+/* Scroll effects move decorative layers only. */
+let experienceFrame=0;
+const progressFill=document.getElementById("inviteProgress");
+const heroScene=document.querySelector(".hero");
+const calendarScene=document.querySelector(".welcome-art");
+const clampExperience=(v,min,max)=>Math.max(min,Math.min(max,v));
+function drawExperience(){
+ experienceFrame=0;
+ if(!document.body.classList.contains("invitation-open"))return;
+ const root=document.documentElement,viewport=window.innerHeight;
+ const extent=Math.max(0,root.scrollHeight-viewport);
+ const fraction=extent?clampExperience(window.scrollY/extent,0,1):1;
+ progressFill.style.transform="scaleX("+fraction+")";
+ if(!reducedMotion){
+  [[heroScene,"--hero-parallax",22],[calendarScene,"--calendar-parallax",10]].forEach(([el,prop,amplitude])=>{
+   if(!el)return;const r=el.getBoundingClientRect();
+   if(r.bottom<0||r.top>viewport)return;
+   const offset=clampExperience((viewport/2-(r.top+r.height/2))/viewport,-1,1)*amplitude;
+   el.style.setProperty(prop,offset.toFixed(2)+"px");
+  });
+ }
+}
+function requestExperienceFrame(){if(!experienceFrame)experienceFrame=requestAnimationFrame(drawExperience);}
+window.addEventListener("scroll",requestExperienceFrame,{passive:true});
+window.addEventListener("resize",requestExperienceFrame,{passive:true});
+if("ResizeObserver" in window)new ResizeObserver(requestExperienceFrame).observe(page);
+function setCountdownValue(id,value,animate){
+ const el=document.getElementById(id);
+ if(el.textContent===value)return;
+ el.textContent=value;
+ if(!animate||reducedMotion||!opened||document.hidden||typeof el.animate!=="function")return;
+ const r=el.getBoundingClientRect();
+ if(r.bottom<0||r.top>window.innerHeight)return;
+ const previous=noteAnimations.get(el);if(previous)previous.cancel();
+ const effect=el.animate([{opacity:.52},{opacity:1}],{duration:300,easing:"ease-out"});
+ noteAnimations.set(el,effect);
+}
+syncMusicControl();
+
 const target=new Date("2026-12-11T16:00:00+02:00").getTime();
-function updateCountdown(){
+function updateCountdown(animate=true){
  let remaining=Math.max(0,target-Date.now());
  const days=Math.floor(remaining/86400000);remaining%=86400000;
  const hours=Math.floor(remaining/3600000);remaining%=3600000;
  const minutes=Math.floor(remaining/60000);remaining%=60000;
  const seconds=Math.floor(remaining/1000);
  const format=new Intl.NumberFormat(lang==="ar"?"ar-EG":"en-US",{minimumIntegerDigits:2,useGrouping:false});
- document.getElementById("days").textContent=format.format(days);
- document.getElementById("hours").textContent=format.format(hours);
- document.getElementById("minutes").textContent=format.format(minutes);
- document.getElementById("seconds").textContent=format.format(seconds);
+ setCountdownValue("days",format.format(days),animate);
+ setCountdownValue("hours",format.format(hours),animate);
+ setCountdownValue("minutes",format.format(minutes),animate);
+ setCountdownValue("seconds",format.format(seconds),animate);
  if(Date.now()>=target)document.querySelector(".count-label").textContent=lang==="ar"?"اليوم هو يوم فرحتنا":"Today is our day";
 }
-updateCountdown();
+updateCountdown(false);
 window.setInterval(updateCountdown,1000);
 document.body.style.overflow="hidden";
 
