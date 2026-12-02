@@ -705,6 +705,61 @@ body.invitation-open .luxury-in-view .luxury-dust>i{animation-play-state:running
  .luxury-dust>i{opacity:.3}
 }
 
+
+/* === Royal Burgundy | Phase 2: decorative motion === */
+/* Delicate botanical lines are drawn only on decorative corners. */
+.phase2-botanical{position:absolute;pointer-events:none;width:clamp(72px,12vw,154px);height:auto;aspect-ratio:1;z-index:0;fill:none;stroke:#b69b62;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.48}
+.hero>.phase2-botanical{left:12px;bottom:12px}
+.closing>.phase2-botanical{right:16px;top:15px;transform:rotate(180deg);stroke:#e6d09c;opacity:.42}
+.phase2-botanical path,.welcome-art>svg .phase2-existing-botanical{stroke-dasharray:1;stroke-dashoffset:0}
+.js body:not(.invitation-open) .phase2-botanical path,.js body:not(.invitation-open) .phase2-existing-botanical,.js .phase2-watch:not(.phase2-seen) .phase2-botanical path,.js .phase2-watch:not(.phase2-seen) .phase2-existing-botanical{stroke-dashoffset:1}
+body.invitation-open .phase2-seen .phase2-botanical path,body.invitation-open .phase2-seen .phase2-existing-botanical{animation:phase2-grow 2.7s cubic-bezier(.22,.65,.24,1) both}
+body.invitation-open .phase2-seen .phase2-botanical path:nth-child(2){animation-delay:.18s}
+body.invitation-open .phase2-seen .phase2-botanical path:nth-child(3){animation-delay:.36s}
+body.invitation-open .phase2-seen .phase2-botanical path:nth-child(4){animation-delay:.54s}
+@keyframes phase2-grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* A narrow moving reflection, confined to the frame rather than its contents. */
+.phase2-gold-sweep{position:absolute;inset:4px;border-radius:inherit;pointer-events:none;z-index:3;opacity:0}
+.detail-card>.phase2-gold-sweep{position:absolute;inset:3px;z-index:2}
+.hero-photo>.phase2-gold-sweep{inset:3px;transform:translateZ(18px)}
+.countdown-panel>.phase2-gold-sweep,.welcome-art>.phase2-gold-sweep{inset:7px}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+ .phase2-gold-sweep{
+  padding:1.5px;
+  background:linear-gradient(112deg,transparent 31%,#b69b6200 42%,#d8bd7e99 46%,#fff1bb 49%,#d8bd7eaa 52%,transparent 62%);
+  background-size:280% 100%;background-position:100% 0;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+  opacity:.86;
+  animation:phase2-sweep 9s ease-in-out var(--sweep-delay,0s) infinite;
+  animation-play-state:paused;
+ }
+ body.invitation-open .phase2-active>.phase2-gold-sweep{animation-play-state:running}
+}
+@keyframes phase2-sweep{0%,18%{background-position:100% 0}56%,100%{background-position:0% 0}}
+/* Sparse petals stay in the outer margins of the light hero, behind the content. */
+.phase2-petals{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.phase2-petals>i{position:absolute;top:0;left:var(--petal-x);width:var(--petal-size);height:calc(var(--petal-size)*1.3);border-radius:70% 20% 65% 35% / 65% 40% 60% 35%;background:radial-gradient(ellipse at 32% 22%,#b16b80 0%,#913a55 37%,#6d1f32 77%,#4e1322 100%);box-shadow:inset 1px 0 1px #e7b9c144;opacity:0;animation:phase2-petal-fall var(--petal-duration) linear var(--petal-delay) infinite;animation-play-state:paused}
+body.invitation-open .hero.phase2-active .phase2-petals>i{animation-play-state:running}
+@keyframes phase2-petal-fall{
+ 0%{transform:translate3d(0,-28px,0) rotate(-35deg) scale(.8);opacity:0}
+ 13%{opacity:.44}
+ 42%{transform:translate3d(var(--petal-drift),calc(var(--petal-travel)*.42),0) rotate(95deg) scale(1);opacity:.42}
+ 77%{opacity:.32}
+ 100%{transform:translate3d(0,var(--petal-travel),0) rotate(260deg) scale(.82);opacity:0}
+}
+@media(max-width:640px){
+ .phase2-botanical{width:76px}.hero>.phase2-botanical{left:3px;bottom:5px}
+ .phase2-petals>i:nth-child(n+5){display:none}
+ .phase2-petals>i{width:calc(var(--petal-size)*.75);height:var(--petal-size)}
+}
+@media(prefers-reduced-motion:reduce){
+ .phase2-petals,.phase2-gold-sweep{display:none!important}
+ .phase2-botanical path,.phase2-existing-botanical{animation:none!important;stroke-dashoffset:0!important}
+}
+
 </style>
 </head>
 <body>
@@ -749,7 +804,9 @@ body.invitation-open .luxury-in-view .luxury-dust>i{animation-play-state:running
    </nav>
    <div class="header-actions"><div class="lang"><button class="active" data-lang="ar">العربية</button><button data-lang="en">English</button></div></div>
   </header>
-  <section class="hero" id="home">
+  <section class="hero phase2-watch" id="home">
+   <svg class="phase2-botanical" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 112Q29 68 109 9"/><path pathLength="1" d="M25 86Q7 83 9 63Q29 64 25 86M41 68Q30 46 49 35Q60 53 41 68"/><path pathLength="1" d="M48 59Q69 62 83 42Q62 37 48 59M69 37Q60 17 80 7Q87 22 69 37"/><path pathLength="1" d="M16 98Q36 105 53 87Q32 78 16 98M88 23Q107 26 116 10Q102 8 88 23"/></svg>
+   <div class="phase2-petals" aria-hidden="true"><i style="--petal-x:1.2%;--petal-size:9px;--petal-duration:14s;--petal-delay:-4s;--petal-drift:5px;--petal-travel:780px"></i><i style="--petal-x:2.8%;--petal-size:13px;--petal-duration:19s;--petal-delay:-11s;--petal-drift:-5px;--petal-travel:780px"></i><i style="--petal-x:97%;--petal-size:10px;--petal-duration:16s;--petal-delay:-8s;--petal-drift:5px;--petal-travel:780px"></i><i style="--petal-x:95.8%;--petal-size:12px;--petal-duration:20s;--petal-delay:-15s;--petal-drift:-5px;--petal-travel:780px"></i><i style="--petal-x:1.8%;--petal-size:8px;--petal-duration:18s;--petal-delay:-14s;--petal-drift:4px;--petal-travel:780px"></i><i style="--petal-x:98%;--petal-size:8px;--petal-duration:17s;--petal-delay:-3s;--petal-drift:-4px;--petal-travel:780px"></i></div>
    <div class="hero-copy">
     <p class="eyebrow" data-ar="دعوة كتب كتاب" data-en="A MARRIAGE CONTRACT INVITATION">دعوة كتب كتاب</p>
     <div class="kitab-intro">
@@ -762,7 +819,8 @@ body.invitation-open .luxury-in-view .luxury-dust>i{animation-play-state:running
     <p class="hero-title-ar" data-ar="بداية حكاية جديدة" data-en="A Beautiful New Beginning">بداية حكاية جديدة</p>
     <p class="hero-description" data-ar="تكتمل فرحتنا بحضوركم، ويسعدنا أن تشاركونا هذه اللحظة التي نبدأ بها حكايتنا معًا." data-en="Your presence completes our joy, and we would be delighted to share this special moment as we begin our story together.">تكتمل فرحتنا بحضوركم، ويسعدنا أن تشاركونا هذه اللحظة التي نبدأ بها حكايتنا معًا.</p>
    </div>
-   <div class="hero-photo" data-tilt="strong">
+   <div class="hero-photo phase2-watch" data-tilt="strong">
+    <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-1s"></div>
     <img src="assets/897040482_4527444610905412_3216265235431771690_n.jfif" alt="Mohamed Hesham and Marwa Hesham" fetchpriority="high">
     <span class="photo-caption">Together, forever</span>
    </div>
@@ -770,17 +828,20 @@ body.invitation-open .luxury-in-view .luxury-dust>i{animation-play-state:running
   <section class="section details-section" id="details">
    <p class="eyebrow" data-ar="تفاصيل المناسبة" data-en="THE EVENT DETAILS">تفاصيل المناسبة</p>
    <div class="detail-grid" data-reveal="rise">
-    <article class="detail-card" data-tilt="soft">
+    <article class="detail-card phase2-watch" data-tilt="soft">
+     <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-3s"></div>
      <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></svg></span>
      <p class="detail-label" data-ar="التاريخ" data-en="THE DATE">التاريخ</p>
      <h3 class="detail-value" data-ar="الجمعة، 11 ديسمبر 2026" data-en="Friday · 11 December 2026">الجمعة، 11 ديسمبر 2026</h3>
     </article>
-    <article class="detail-card" data-tilt="soft">
+    <article class="detail-card phase2-watch" data-tilt="soft">
+     <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-5s"></div>
      <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
      <p class="detail-label" data-ar="الوقت" data-en="THE TIME">الوقت</p>
      <h3 class="detail-value" data-ar="من 4:00 إلى 5:00 مساءً" data-en="4:00 – 5:00 PM">من 4:00 إلى 5:00 مساءً</h3>
     </article>
-    <article class="detail-card" id="location" data-tilt="soft">
+    <article class="detail-card phase2-watch" id="location" data-tilt="soft">
+     <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-7s"></div>
      <span class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
      <p class="detail-label" data-ar="المكان" data-en="THE VENUE">المكان</p>
      <h3 class="detail-value" data-ar="مسجد النور" data-en="Al Noor Mosque">مسجد النور</h3>
@@ -789,7 +850,8 @@ body.invitation-open .luxury-in-view .luxury-dust>i{animation-play-state:running
     </article>
    </div>
   </section>
-  <section class="countdown-panel" aria-label="Wedding countdown" data-reveal="rise">
+  <section class="countdown-panel phase2-watch" aria-label="Wedding countdown" data-reveal="rise">
+   <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-2s"></div>
    <div class="luxury-dust" aria-hidden="true"><i style="--dust-x:5%;--dust-y:17%;--dust-size:2px;--dust-duration:8s;--dust-delay:-3s;--dust-drift:4px"></i><i style="--dust-x:10%;--dust-y:39%;--dust-size:3px;--dust-duration:11s;--dust-delay:-6s;--dust-drift:-5px"></i><i style="--dust-x:6%;--dust-y:75%;--dust-size:2px;--dust-duration:10s;--dust-delay:-1s;--dust-drift:3px"></i><i style="--dust-x:95%;--dust-y:23%;--dust-size:3px;--dust-duration:12s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:91%;--dust-y:57%;--dust-size:2px;--dust-duration:9s;--dust-delay:-5s;--dust-drift:4px"></i><i style="--dust-x:96%;--dust-y:82%;--dust-size:2px;--dust-duration:13s;--dust-delay:-9s;--dust-drift:-3px"></i><i style="--dust-x:18%;--dust-y:9%;--dust-size:2px;--dust-duration:12s;--dust-delay:-4s;--dust-drift:4px"></i><i style="--dust-x:83%;--dust-y:91%;--dust-size:3px;--dust-duration:11s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:30%;--dust-y:5%;--dust-size:2px;--dust-duration:13s;--dust-delay:-8s;--dust-drift:3px"></i><i style="--dust-x:72%;--dust-y:94%;--dust-size:2px;--dust-duration:9s;--dust-delay:-2s;--dust-drift:-3px"></i></div>
    <p class="eyebrow" data-ar="نعدّ الأيام حتى نلتقي" data-en="COUNTING THE DAYS UNTIL WE MEET">نعدّ الأيام حتى نلتقي</p>
    <h2 class="section-heading" data-ar="باقي على لقائنا" data-en="Until We Celebrate Together">باقي على لقائنا</h2>
@@ -802,9 +864,10 @@ body.invitation-open .luxury-in-view .luxury-dust>i{animation-play-state:running
    </div>
   </section>
   <section class="section welcome">
-   <div class="welcome-art" aria-hidden="true" data-tilt="strong">
+   <div class="welcome-art phase2-watch" aria-hidden="true" data-tilt="strong">
+    <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-4s"></div>
    <div class="luxury-dust" aria-hidden="true"><i style="--dust-x:5%;--dust-y:17%;--dust-size:2px;--dust-duration:8s;--dust-delay:-3s;--dust-drift:4px"></i><i style="--dust-x:10%;--dust-y:39%;--dust-size:3px;--dust-duration:11s;--dust-delay:-6s;--dust-drift:-5px"></i><i style="--dust-x:6%;--dust-y:75%;--dust-size:2px;--dust-duration:10s;--dust-delay:-1s;--dust-drift:3px"></i><i style="--dust-x:95%;--dust-y:23%;--dust-size:3px;--dust-duration:12s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:91%;--dust-y:57%;--dust-size:2px;--dust-duration:9s;--dust-delay:-5s;--dust-drift:4px"></i><i style="--dust-x:96%;--dust-y:82%;--dust-size:2px;--dust-duration:13s;--dust-delay:-9s;--dust-drift:-3px"></i><i style="--dust-x:18%;--dust-y:9%;--dust-size:2px;--dust-duration:12s;--dust-delay:-4s;--dust-drift:4px"></i><i style="--dust-x:83%;--dust-y:91%;--dust-size:3px;--dust-duration:11s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:30%;--dust-y:5%;--dust-size:2px;--dust-duration:13s;--dust-delay:-8s;--dust-drift:3px"></i><i style="--dust-x:72%;--dust-y:94%;--dust-size:2px;--dust-duration:9s;--dust-delay:-2s;--dust-drift:-3px"></i></div>
-    <svg viewBox="0 0 500 320" fill="none"><g stroke="#e7dfbf" stroke-width="1.25" stroke-linecap="round"><path d="M42 300C120 220 150 145 177 22M111 220c-39-3-63-29-67-63 38 0 62 23 67 63Zm25-52c-4-38 14-68 46-84 10 37-7 68-46 84Zm25-67c-35-12-53-42-49-78 35 8 55 39 49 78Zm-45 95c-34 7-63-11-78-42 35-8 65 8 78 42ZM458 300c-78-80-108-155-135-278m-19 198c39-3 63-29 67-63-38 0-62 23-67 63Zm-25-52c4-38-14-68-46-84-10 37 7 68 46 84Zm-25-67c35-12 53-42 49-78-35 8-55 39-49 78Zm45 95c34 7 63-11 78-42-35-8-65 8-78 42Z"/></g></svg>
+    <svg viewBox="0 0 500 320" fill="none"><g stroke="#e7dfbf" stroke-width="1.25" stroke-linecap="round"><path class="phase2-existing-botanical" pathLength="1" d="M42 300C120 220 150 145 177 22M111 220c-39-3-63-29-67-63 38 0 62 23 67 63Zm25-52c-4-38 14-68 46-84 10 37-7 68-46 84Zm25-67c-35-12-53-42-49-78 35 8 55 39 49 78Zm-45 95c-34 7-63-11-78-42 35-8 65 8 78 42ZM458 300c-78-80-108-155-135-278m-19 198c39-3 63-29 67-63-38 0-62 23-67 63Zm-25-52c4-38-14-68-46-84-10 37 7 68 46 84Zm-25-67c35-12 53-42 49-78-35 8-55 39-49 78Zm45 95c34 7 63-11 78-42-35-8-65 8-78 42Z"/></g></svg>
     <div class="december-calendar" role="group" aria-label="تقويم ديسمبر 2026">
      <div class="calendar-heading">
       <span class="calendar-month-number">12</span>
@@ -868,7 +931,9 @@ body.invitation-open .luxury-in-view .luxury-dust>i{animation-play-state:running
    </div>
   </section>
   
-  <section class="closing" data-reveal="rise">
+  <section class="closing phase2-watch" data-reveal="rise">
+   <svg class="phase2-botanical" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 112Q29 68 109 9"/><path pathLength="1" d="M25 86Q7 83 9 63Q29 64 25 86M41 68Q30 46 49 35Q60 53 41 68"/><path pathLength="1" d="M48 59Q69 62 83 42Q62 37 48 59M69 37Q60 17 80 7Q87 22 69 37"/><path pathLength="1" d="M16 98Q36 105 53 87Q32 78 16 98M88 23Q107 26 116 10Q102 8 88 23"/></svg>
+   <div class="phase2-gold-sweep" aria-hidden="true" style="--sweep-delay:-6s"></div>
    <div class="luxury-dust" aria-hidden="true"><i style="--dust-x:5%;--dust-y:17%;--dust-size:2px;--dust-duration:8s;--dust-delay:-3s;--dust-drift:4px"></i><i style="--dust-x:10%;--dust-y:39%;--dust-size:3px;--dust-duration:11s;--dust-delay:-6s;--dust-drift:-5px"></i><i style="--dust-x:6%;--dust-y:75%;--dust-size:2px;--dust-duration:10s;--dust-delay:-1s;--dust-drift:3px"></i><i style="--dust-x:95%;--dust-y:23%;--dust-size:3px;--dust-duration:12s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:91%;--dust-y:57%;--dust-size:2px;--dust-duration:9s;--dust-delay:-5s;--dust-drift:4px"></i><i style="--dust-x:96%;--dust-y:82%;--dust-size:2px;--dust-duration:13s;--dust-delay:-9s;--dust-drift:-3px"></i><i style="--dust-x:18%;--dust-y:9%;--dust-size:2px;--dust-duration:12s;--dust-delay:-4s;--dust-drift:4px"></i><i style="--dust-x:83%;--dust-y:91%;--dust-size:3px;--dust-duration:11s;--dust-delay:-7s;--dust-drift:-4px"></i><i style="--dust-x:30%;--dust-y:5%;--dust-size:2px;--dust-duration:13s;--dust-delay:-8s;--dust-drift:3px"></i><i style="--dust-x:72%;--dust-y:94%;--dust-size:2px;--dust-duration:9s;--dust-delay:-2s;--dust-drift:-3px"></i></div>
    <div class="closing-golden-light" aria-hidden="true"></div>
    <p class="closing-script">With Love</p>
@@ -1131,6 +1196,26 @@ if(!reducedMotion){
  }else{
   luxuryMaterialPanels.forEach(panel=>panel.classList.add("luxury-in-view"));
  }
+}
+
+
+/* Keep decorative effects within the visible section, respecting reduced motion. */
+const phase2Watch=document.querySelectorAll(".phase2-watch");
+const phase2Hero=document.querySelector(".hero");
+function sizePhase2Petals(){
+ if(phase2Hero)phase2Hero.querySelectorAll(".phase2-petals>i").forEach(p=>p.style.setProperty("--petal-travel",Math.ceil(phase2Hero.clientHeight+30)+"px"));
+}
+if(!reducedMotion){
+ if("IntersectionObserver" in window){
+  const phase2Observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   entry.target.classList.toggle("phase2-active",entry.isIntersecting);
+   if(entry.isIntersecting)entry.target.classList.add("phase2-seen");
+  }),{threshold:0});
+  phase2Watch.forEach(el=>phase2Observer.observe(el));
+ }else{phase2Watch.forEach(el=>el.classList.add("phase2-active","phase2-seen"));}
+ if("ResizeObserver" in window&&phase2Hero)new ResizeObserver(sizePhase2Petals).observe(phase2Hero);
+ window.addEventListener("resize",sizePhase2Petals,{passive:true});
+ sizePhase2Petals();
 }
 
 const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
